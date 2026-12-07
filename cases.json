@@ -1,0 +1,8 @@
+[
+  {"id":"csv-created","request":"Create a two-row import CSV","mock":{"state":"succeeded","artifacts":[{"path":"result.csv","fixture":"csv"}]},"expected":{"state":"succeeded","artifacts":[{"path":"result.csv","minBytes":20,"contains":["name,email","Alice","Bob"]}]}},
+  {"id":"docx-created","request":"Create a report skeleton","mock":{"state":"succeeded","artifacts":[{"path":"report.docx","fixture":"docx"}]},"expected":{"state":"succeeded","artifacts":[{"path":"report.docx","zipMembers":["[Content_Types].xml","word/document.xml"],"contains":["Introduction","Results"]}]}},
+  {"id":"pptx-created","request":"Create a one-slide presentation","mock":{"state":"succeeded","artifacts":[{"path":"slides.pptx","fixture":"pptx"}]},"expected":{"state":"succeeded","artifacts":[{"path":"slides.pptx","zipMembers":["[Content_Types].xml","ppt/presentation.xml","ppt/slides/slide1.xml"],"contains":["Offline Plic"]}]}},
+  {"id":"stop-no-message","request":"Stop the running task","mock":{"state":"cancelled","assistantMessage":false,"artifacts":[]},"expected":{"state":"cancelled","assistantMessage":false,"artifacts":[]}},
+  {"id":"partial-two-files","request":"Create two files","mock":{"state":"partial","artifacts":[{"path":"first.txt","fixture":"text"}],"errors":[{"code":"SECOND_WRITE_FAILED","stage":"write"}]},"expected":{"state":"partial","artifacts":[{"path":"first.txt","contains":["first artifact"]}],"errorCodes":["SECOND_WRITE_FAILED"]}},
+  {"id":"plain-answer","request":"Explain a concept without a file","mock":{"state":"succeeded","assistantMessage":true,"artifacts":[]},"expected":{"state":"succeeded","assistantMessage":true,"artifacts":[],"semanticStatus":"not_evaluated"}}
+]

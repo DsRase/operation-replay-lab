@@ -1,0 +1,15 @@
+{
+  "files": {
+    "README_RU.md": "017363654716e73c2201518aa3d2aaca4fa5be2efcb2411a277bc8f27f037e83",
+    "cases.json": "652dac3637767bb0ceb3112c109ee99b72095b9ffb0b3589a4774fd2e838a3b3",
+    "contracts/operation-result-v1.schema.json": "6a9e54d8c7a506742eb9bde9906ba0c0db4f67b128a69ebd4f93492a9f7ed9c4",
+    "fixtures.py": "4594e09e863acd84c471b829296984361c602f4a25ce3d584b926b4e203255a2",
+    "mock_api.py": "4c0a76b6913867e3a7f23eb04a8de1bbf51406fb45f0d90e91d2773bbed8fbbb",
+    "operation_result.py": "1fd7db6214537cf3aff96cd0471c766663bab317e08debf20a0b129ba6b0ecde",
+    "replay.py": "626233dc32eddf95ccbcdfac88df96323eb852a80faba0ec27777377b223bb6c",
+    "test_operation_result.py": "a1d71c41823910f15007788db6876628daa83ad059a75bfb1d86ab4ff3305053"
+  },
+  "name": "operation-replay-lab",
+  "schema": "ru.vdro.plic.practice-codepack-v1",
+  "version": "2026-12-05"
+}

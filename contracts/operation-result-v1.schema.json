@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plic.practice.operation-result.v1",
+  "type": "object",
+  "required": ["operationId", "chatId", "taskId", "state", "attempts", "artifacts", "errors", "mechanicalVerification", "semanticStatus"],
+  "properties": {
+    "operationId": {"type": "string", "minLength": 1},
+    "chatId": {"type": "string", "minLength": 1},
+    "taskId": {"type": "string", "minLength": 1},
+    "state": {"enum": ["running", "succeeded", "partial", "failed", "cancelled"]},
+    "attempts": {"type": "array", "items": {"type": "object", "required": ["attemptId", "tool", "state"], "properties": {"attemptId": {"type": "string", "minLength": 1}, "tool": {"type": "string", "minLength": 1}, "state": {"enum": ["running", "succeeded", "failed", "cancelled"]}, "targetPath": {"type": "string"}, "errorCode": {"type": "string"}}, "additionalProperties": false}},
+    "artifacts": {"type": "array", "items": {"type": "object", "required": ["path", "sha256", "bytes"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "bytes": {"type": "integer", "minimum": 0}, "mediaType": {"type": "string"}}, "additionalProperties": false}},
+    "errors": {"type": "array", "items": {"type": "object", "required": ["code", "stage"], "properties": {"code": {"type": "string"}, "stage": {"type": "string"}, "retryable": {"type": "boolean"}}, "additionalProperties": false}},
+    "mechanicalVerification": {"type": "object", "required": ["status", "checks"], "properties": {"status": {"enum": ["not_evaluated", "passed", "failed"]}, "checks": {"type": "array", "items": {"type": "object", "required": ["name", "status"], "properties": {"name": {"type": "string", "minLength": 1}, "status": {"enum": ["passed", "failed", "not_evaluated"]}, "detail": {"type": "string"}}, "additionalProperties": false}}}, "additionalProperties": false},
+    "semanticStatus": {"enum": ["not_evaluated", "human_pass", "human_fail", "reader_pass", "reader_fail"]}
+  },
+  "additionalProperties": false
+}

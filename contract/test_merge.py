@@ -166,10 +166,11 @@ class TestMerge(unittest.TestCase):
             "targetPath": "report.csv",
             **OPERATION,
         }])
-        self.assertEqual(result["state"], "running")
+        self.assertEqual(result["state"], "failed")
         self.assertEqual(result["attempts"], [])
-        self.assertEqual(result["errors"], [])
         self.assertEqual(result["artifacts"], [])
+        self.assertIn("MALFORMED_EVENT", [item["code"] for item in result["errors"]])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
 
     def test_serialized_result_does_not_depend_on_attempt_order(self):
         forward = fold(OPERATION, [
@@ -182,7 +183,7 @@ class TestMerge(unittest.TestCase):
         ])
         self.assertEqual(backward, forward)
 
-    def test_duplicate_attempt_id_is_ignored(self):
+    def test_conflicting_duplicate_attempt_is_diagnosed(self):
         result = fold(OPERATION, [
             failed("report.csv", "a1", "write_file", "NO_PROJECT"),
             proven("notes.txt", "a1", "export_notes"),
@@ -191,16 +192,19 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["artifacts"], [])
         self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
         self.assertIn("NO_PROJECT", [item["code"] for item in result["errors"]])
+        self.assertIn("CONFLICTING_ATTEMPT", [item["code"] for item in result["errors"]])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
 
-    def test_contradictory_events_of_one_attempt_keep_the_first(self):
+    def test_contradictory_events_of_one_attempt_are_diagnosed(self):
         result = fold(OPERATION, [
             proven("report.csv", "a1", "write_file"),
             failed("report.csv", "a1", "write_file", "LATE_WRITE_FAILED"),
         ])
-        self.assertEqual(result["state"], "succeeded")
-        self.assertEqual(result["errors"], [])
-        self.assertEqual([item["path"] for item in result["artifacts"]], ["report.csv"])
+        self.assertEqual(result["state"], "failed")
+        self.assertIn("CONFLICTING_ATTEMPT", [item["code"] for item in result["errors"]])
+        self.assertNotIn("LATE_WRITE_FAILED", [item["code"] for item in result["errors"]])
         self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
 
     def test_cancel_is_final(self):
         result = fold(OPERATION, [
@@ -215,3 +219,82 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["state"], "cancelled")
         self.assertEqual(result["artifacts"], [])
         self.assertEqual(result["mechanicalVerification"]["status"], "not_evaluated")
+
+    def test_running_then_succeeded_updates_the_attempt(self):
+        running = {
+            "attemptId": "a1",
+            "tool": "write_file",
+            "state": "running",
+            "targetPath": "report.csv",
+            **OPERATION,
+        }
+        result = fold(OPERATION, [running, proven("report.csv", "a1", "write_file")])
+        self.assertEqual(result["state"], "succeeded")
+        self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
+        self.assertEqual(result["attempts"][0]["state"], "succeeded")
+        self.assertEqual([item["path"] for item in result["artifacts"]], ["report.csv"])
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["mechanicalVerification"]["status"], "passed")
+
+    def test_running_then_cancelled_updates_the_attempt(self):
+        running = {
+            "attemptId": "a1",
+            "tool": "write_file",
+            "state": "running",
+            "targetPath": "report.csv",
+            **OPERATION,
+        }
+        cancelled = {
+            "attemptId": "a1",
+            "tool": "write_file",
+            "state": "cancelled",
+            "targetPath": "report.csv",
+            **OPERATION,
+        }
+        result = fold(OPERATION, [running, cancelled])
+        self.assertEqual(result["state"], "cancelled")
+        self.assertEqual(result["attempts"][0]["state"], "cancelled")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["mechanicalVerification"]["status"], "not_evaluated")
+
+    def test_exact_duplicate_is_ignored(self):
+        event = proven("report.csv", "a1", "write_file")
+        result = fold(OPERATION, [event, dict(event)])
+        self.assertEqual(result["state"], "succeeded")
+        self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
+        self.assertEqual([item["path"] for item in result["artifacts"]], ["report.csv"])
+        self.assertEqual(result["errors"], [])
+
+    def test_bool_bytes_are_not_proof(self):
+        event = proven("report.csv", "a1", "write_file")
+        event["proof"]["bytes"] = True
+        result = fold(OPERATION, [event])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
+
+    def test_list_target_path_does_not_raise(self):
+        result = fold(OPERATION, [{
+            "attemptId": "a1",
+            "tool": "write_file",
+            "state": "succeeded",
+            "targetPath": ["report.csv"],
+            **OPERATION,
+        }])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["attempts"], [])
+        self.assertIn("MALFORMED_EVENT", [item["code"] for item in result["errors"]])
+
+    def test_unknown_state_is_rejected(self):
+        result = fold(OPERATION, [{
+            "attemptId": "a1",
+            "tool": "write_file",
+            "state": "BANANA",
+            "targetPath": "report.csv",
+            **OPERATION,
+        }])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["attempts"], [])
+        self.assertIn("INVALID_STATE", [item["code"] for item in result["errors"]])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")

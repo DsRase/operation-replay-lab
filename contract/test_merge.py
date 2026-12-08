@@ -1,0 +1,143 @@
+import unittest
+
+from contract.merge import fold
+
+OPERATION = {"operationId": "op-1", "chatId": "chat-1", "taskId": "task-1"}
+
+
+def proven(path, attempt_id, tool):
+    return {
+        "attemptId": attempt_id,
+        "tool": tool,
+        "targetPath": path,
+        "state": "succeeded",
+        "operationId": OPERATION["operationId"],
+        "chatId": OPERATION["chatId"],
+        "taskId": OPERATION["taskId"],
+        "proof": {
+            "path": path,
+            "sha256": "ab" * 32,
+            "bytes": 20,
+            "checks": [{"name": "nonempty", "status": "passed"}],
+        },
+    }
+
+
+def failed(path, attempt_id, tool, error_code):
+    return {
+        "attemptId": attempt_id,
+        "tool": tool,
+        "targetPath": path,
+        "state": "failed",
+        "errorCode": error_code,
+        **OPERATION,
+    }
+
+
+class TestMerge(unittest.TestCase):
+    def test_fail_then_proven_success_keeps_the_error(self):
+        events = [
+            failed("report.csv", "a1", "save_table_plan", "NO_PROJECT"),
+            proven("report.csv", "a2", "write_file"),
+        ]
+        result = fold(OPERATION, events)
+        self.assertEqual(result["state"], "succeeded")
+        self.assertIn("NO_PROJECT", [item["code"] for item in result["errors"]])
+        self.assertEqual([item["path"] for item in result["artifacts"]], ["report.csv"])
+        self.assertEqual(result["mechanicalVerification"]["status"], "passed")
+        self.assertEqual(result["semanticStatus"], "not_evaluated")
+        self.assertNotIn("assistantMessage", result)
+
+    def test_one_proven_and_one_failed_is_partial(self):
+        events = [
+            proven("report.csv", "a1", "write_file"),
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
+        ]
+        result = fold(OPERATION, events)
+        self.assertEqual(result["state"], "partial")
+        self.assertEqual([item["path"] for item in result["artifacts"]], ["report.csv"])
+        self.assertIn("SECOND_WRITE_FAILED", [item["code"] for item in result["errors"]])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
+        self.assertEqual(result["semanticStatus"], "not_evaluated")
+        self.assertNotIn("assistantMessage", result)
+
+    def test_stop_is_cancelled(self):
+        events = [{
+            "attemptId": "a1",
+            "tool": "stop",
+            "state": "cancelled",
+            **OPERATION,
+        }]
+        result = fold(OPERATION, events)
+        self.assertEqual(result["state"], "cancelled")
+        self.assertEqual(result["semanticStatus"], "not_evaluated")
+        self.assertEqual(result["mechanicalVerification"]["status"], "not_evaluated")
+        self.assertNotIn("assistantMessage", result)
+
+    def test_foreign_operation_is_ignored(self):
+        event = proven("notes.txt", "a1", "export_table")
+        event["operationId"] = "op-other"
+        result = fold(OPERATION, [event])
+        self.assertEqual(result["state"], "running")
+        self.assertEqual(result["attempts"], [])
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["semanticStatus"], "not_evaluated")
+
+    def test_late_failure_keeps_proven_artifact(self):
+        events = [
+            proven("slides.pptx", "a1", "write_file"),
+            failed("slides.pptx", "a2", "save_table_plan", "LATE_WRITE_FAILED"),
+        ]
+        result = fold(OPERATION, events)
+        self.assertEqual(result["state"], "succeeded")
+        self.assertEqual([item["path"] for item in result["artifacts"]], ["slides.pptx"])
+        self.assertIn("LATE_WRITE_FAILED", [item["code"] for item in result["errors"]])
+        self.assertEqual(result["mechanicalVerification"]["status"], "passed")
+        self.assertEqual(result["semanticStatus"], "not_evaluated")
+
+    def test_success_claim_without_proof_is_failed(self):
+        without_proof = {
+            "attemptId": "a1",
+            "tool": "write_file",
+            "state": "succeeded",
+            "targetPath": "empty.txt",
+            **OPERATION,
+        }
+        result = fold(OPERATION, [without_proof])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
+        self.assertEqual(result["semanticStatus"], "not_evaluated")
+
+        zero_bytes = proven("empty.txt", "a1", "write_file")
+        zero_bytes["proof"]["bytes"] = 0
+        result = fold(OPERATION, [zero_bytes])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
+
+    def test_tool_rename_and_order_do_not_change_outcome(self):
+        forward = fold(OPERATION, [
+            proven("report.csv", "a1", "write_file"),
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
+        ])
+        backward = fold(OPERATION, [
+            failed("first.txt", "a2", "other_writer", "SECOND_WRITE_FAILED"),
+            proven("report.csv", "a1", "save_table_plan"),
+        ])
+        self.assertEqual(forward["state"], "partial")
+        self.assertEqual(backward["state"], forward["state"])
+        self.assertEqual(
+            [item["path"] for item in backward["artifacts"]],
+            [item["path"] for item in forward["artifacts"]],
+        )
+        self.assertEqual(
+            [item["code"] for item in backward["errors"]],
+            [item["code"] for item in forward["errors"]],
+        )
+        self.assertEqual(forward["mechanicalVerification"]["status"], "failed")
+        self.assertEqual(
+            backward["mechanicalVerification"]["status"],
+            forward["mechanicalVerification"]["status"],
+        )

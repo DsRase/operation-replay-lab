@@ -1,0 +1,14 @@
+{
+  "id": "stop-no-message",
+  "request": "Stop the running task without an assistant message.",
+  "mock": {
+    "state": "cancelled",
+    "assistantMessage": false,
+    "artifacts": []
+  },
+  "expected": {
+    "state": "cancelled",
+    "assistantMessage": false,
+    "artifacts": []
+  }
+}

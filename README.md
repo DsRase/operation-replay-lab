@@ -15,3 +15,35 @@ semantic, но не реализует полный merge переходов. З
 После baseline Мария создаёт `contract/`, Вадим - `replay/` и свои
 `replay/fixtures/`. Корневые starter-файлы остаются общим входным контрактом.
 
+
+## Запуск mock-сценариев
+
+Из корня проекта на Python 3.12:
+
+```bash
+python3.12 run_replay.py
+```
+
+Программа запускает шесть сценариев через mock и сохраняет результаты и созданные файлы в новую папку внутри `evidence/runs/`. Исходные сведения об окружении и вывод тестов находятся в `evidence/baseline/`.
+
+Демонстрация проверки правильного и намеренно испорченного CSV:
+
+```bash
+python3.12 demo_corruption.py
+```
+
+Результаты и оба файла сохраняются в новой папке внутри `evidence/corruption/`. Команды используют mock; настоящий Плик не подключён, а сценарий Stop возвращает заранее заданное состояние.
+
+Тесты runner из корня проекта:
+
+```bash
+python3.12 -m unittest discover -s replay -v
+```
+
+В Windows PowerShell используйте те же команды, заменив `python3.12` на `python`:
+
+```powershell
+python run_replay.py
+python demo_corruption.py
+python -m unittest discover -s replay -v
+```

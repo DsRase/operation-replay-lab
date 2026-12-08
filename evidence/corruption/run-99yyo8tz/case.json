@@ -1,0 +1,19 @@
+{
+  "expected": {
+    "artifacts": [
+      {
+        "path": "result.csv",
+        "csvRows": [
+          [
+            "product",
+            "price"
+          ],
+          [
+            "apple",
+            "100"
+          ]
+        ]
+      }
+    ]
+  }
+}

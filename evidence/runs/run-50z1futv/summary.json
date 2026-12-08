@@ -1,0 +1,44 @@
+[
+  {
+    "id": "csv-created",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "docx-created",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "pptx-created",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "stop-no-message",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "partial-two-files",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "plain-answer",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  }
+]

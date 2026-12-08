@@ -1,0 +1,10 @@
+{
+  "state": "succeeded",
+  "assistantMessage": false,
+  "artifacts": [
+    {
+      "path": "slides.pptx"
+    }
+  ],
+  "errors": []
+}

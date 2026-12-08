@@ -74,3 +74,9 @@ Python 3.12.14
 git version 2.55.0
 v22.22.2
 d807859398e687da2c39b9c9dfa3e3d0bca89dead2acbfff6e2d388dc690edf3  ../operation-replay-lab.zip
+
+--- GPU: collected after baseline ---
+Команда: lspci | rg -i 'vga|3d|display'
+
+02:00.0 VGA compatible controller: NVIDIA Corporation GB206 [GeForce RTX 5060] (rev a1)
+80:14.5 Non-VGA unclassified device: Intel Corporation Device 7f2f (rev 10)

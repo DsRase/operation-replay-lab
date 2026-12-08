@@ -1,0 +1,15 @@
+{
+  "state": "partial",
+  "assistantMessage": false,
+  "artifacts": [
+    {
+      "path": "first.txt"
+    }
+  ],
+  "errors": [
+    {
+      "code": "SECOND_WRITE_FAILED",
+      "stage": "write"
+    }
+  ]
+}

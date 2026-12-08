@@ -1,0 +1,10 @@
+{
+  "state": "succeeded",
+  "assistantMessage": false,
+  "artifacts": [
+    {
+      "path": "report.docx"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,9 @@
+test_foreign_task_event_is_not_accepted (test_operation_result.ResultTest.test_foreign_task_event_is_not_accepted) ... ok
+test_later_success_is_not_hidden_by_earlier_failure (test_operation_result.ResultTest.test_later_success_is_not_hidden_by_earlier_failure) ... ok
+test_replay_does_not_claim_semantic_pass (test_operation_result.ResultTest.test_replay_does_not_claim_semantic_pass) ... ok
+test_six_declarative_cases_have_mechanical_evidence (test_operation_result.ResultTest.test_six_declarative_cases_have_mechanical_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK

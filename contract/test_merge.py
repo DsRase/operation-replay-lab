@@ -141,3 +141,77 @@ class TestMerge(unittest.TestCase):
             backward["mechanicalVerification"]["status"],
             forward["mechanicalVerification"]["status"],
         )
+
+    def test_empty_checks_and_bad_sha_are_not_proof(self):
+        event = proven("report.csv", "a1", "write_file")
+        event["proof"]["checks"] = []
+        event["proof"]["sha256"] = "not-a-sha"
+        result = fold(OPERATION, [event])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
+        self.assertEqual(result["semanticStatus"], "not_evaluated")
+
+    def test_proof_path_must_match_target(self):
+        event = proven("report.csv", "a1", "write_file")
+        event["proof"]["path"] = "other.csv"
+        result = fold(OPERATION, [event])
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["mechanicalVerification"]["status"], "failed")
+
+    def test_malformed_event_does_not_raise(self):
+        result = fold(OPERATION, [{
+            "tool": "write_file",
+            "targetPath": "report.csv",
+            **OPERATION,
+        }])
+        self.assertEqual(result["state"], "running")
+        self.assertEqual(result["attempts"], [])
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["artifacts"], [])
+
+    def test_serialized_result_does_not_depend_on_attempt_order(self):
+        forward = fold(OPERATION, [
+            proven("report.csv", "a1", "write_file"),
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
+        ])
+        backward = fold(OPERATION, [
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
+            proven("report.csv", "a1", "write_file"),
+        ])
+        self.assertEqual(backward, forward)
+
+    def test_duplicate_attempt_id_is_ignored(self):
+        result = fold(OPERATION, [
+            failed("report.csv", "a1", "write_file", "NO_PROJECT"),
+            proven("notes.txt", "a1", "export_notes"),
+        ])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
+        self.assertIn("NO_PROJECT", [item["code"] for item in result["errors"]])
+
+    def test_contradictory_events_of_one_attempt_keep_the_first(self):
+        result = fold(OPERATION, [
+            proven("report.csv", "a1", "write_file"),
+            failed("report.csv", "a1", "write_file", "LATE_WRITE_FAILED"),
+        ])
+        self.assertEqual(result["state"], "succeeded")
+        self.assertEqual(result["errors"], [])
+        self.assertEqual([item["path"] for item in result["artifacts"]], ["report.csv"])
+        self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
+
+    def test_cancel_is_final(self):
+        result = fold(OPERATION, [
+            {
+                "attemptId": "a1",
+                "tool": "stop",
+                "state": "cancelled",
+                **OPERATION,
+            },
+            proven("report.csv", "a2", "write_file"),
+        ])
+        self.assertEqual(result["state"], "cancelled")
+        self.assertEqual(result["artifacts"], [])
+        self.assertEqual(result["mechanicalVerification"]["status"], "not_evaluated")

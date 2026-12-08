@@ -1,12 +1,21 @@
+import re
+
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+
 def fold(operation, events):
     attempts = []
     errors = []
     objects = {}
+    seen = set()
     cancelled = False
 
     for event in events:
-        if not _same_operation(operation, event):
+        if cancelled or not _same_operation(operation, event) or not _well_formed(event):
             continue
+        if event["attemptId"] in seen:
+            continue
+        seen.add(event["attemptId"])
         attempts.append(_attempt(event))
         if event.get("errorCode"):
             errors.append({"code": event["errorCode"], "stage": "write"})
@@ -14,39 +23,44 @@ def fold(operation, events):
             cancelled = True
             continue
         path = event.get("targetPath")
-        if path is None:
+        if not path:
             continue
         slot = objects.setdefault(path, {"proven": False, "artifact": None})
-        if _proof_ok(event.get("proof")):
+        if _proof_ok(event.get("proof"), path):
             proof = event["proof"]
             slot["proven"] = True
             slot["artifact"] = {
-                "path": proof["path"],
+                "path": path,
                 "sha256": proof["sha256"],
                 "bytes": proof["bytes"],
             }
         elif event.get("state") in ("failed", "succeeded"):
             slot["rejected"] = True
 
-    proven = [slot for slot in objects.values() if slot["proven"]]
-    rejected = [slot for slot in objects.values() if not slot["proven"]]
-    artifacts = [slot["artifact"] for slot in proven]
-    checks = []
-    for slot in proven:
-        checks.append({"name": slot["artifact"]["path"], "status": "passed"})
-    for path, slot in objects.items():
-        if not slot["proven"]:
-            checks.append({"name": path, "status": "failed"})
+    attempts.sort(key=lambda item: item["attemptId"])
+    errors.sort(key=lambda item: (item["code"], item["stage"]))
+    artifacts = [
+        objects[path]["artifact"]
+        for path in sorted(objects)
+        if objects[path]["proven"]
+    ]
+    checks = [
+        {"name": path, "status": "passed" if objects[path]["proven"] else "failed"}
+        for path in sorted(objects)
+    ]
+    proven = [path for path in objects if objects[path]["proven"]]
+    missing = [path for path in objects if not objects[path]["proven"]]
 
-    if not attempts:
+    if cancelled:
+        state, mechanical = "cancelled", "not_evaluated"
+        artifacts = []
+        checks = []
+    elif not attempts:
         state, mechanical = "running", "not_evaluated"
         checks = []
-    elif cancelled and not objects:
-        state, mechanical = "cancelled", "not_evaluated"
-        checks = []
-    elif proven and not rejected:
+    elif proven and not missing:
         state, mechanical = "succeeded", "passed"
-    elif proven and rejected:
+    elif proven and missing:
         state, mechanical = "partial", "failed"
     else:
         state, mechanical = "failed", "failed"
@@ -72,6 +86,13 @@ def _same_operation(operation, event):
     )
 
 
+def _well_formed(event):
+    return all(
+        isinstance(event.get(key), str) and event[key]
+        for key in ("attemptId", "tool", "state")
+    )
+
+
 def _attempt(event):
     attempt = {
         "attemptId": event["attemptId"],
@@ -85,9 +106,14 @@ def _attempt(event):
     return attempt
 
 
-def _proof_ok(proof):
-    if not isinstance(proof, dict):
+def _proof_ok(proof, target):
+    if not isinstance(proof, dict) or proof.get("path") != target:
         return False
     if not isinstance(proof.get("bytes"), int) or proof["bytes"] <= 0:
         return False
-    return all(item.get("status") == "passed" for item in proof.get("checks", []))
+    if _SHA256.fullmatch(proof.get("sha256") or "") is None:
+        return False
+    checks = proof.get("checks")
+    if not isinstance(checks, list) or not checks:
+        return False
+    return all(isinstance(item, dict) and item.get("status") == "passed" for item in checks)

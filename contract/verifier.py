@@ -1,0 +1,204 @@
+import csv
+import hashlib
+import io
+import json
+import os
+import stat
+from pathlib import Path
+
+from contract.merge import fold
+
+_REPARSE = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+
+
+def verify_attempts(operation, workspace, attempts, allowed_tools):
+    events = [
+        _verified_event(workspace, attempt, allowed_tools)
+        for attempt in attempts
+    ]
+    return fold(operation, events)
+
+
+def inspect(workspace, relative_path, requirements, before_read=None):
+    checks = []
+    try:
+        normalized, location = _locate(workspace, relative_path)
+    except _Rejected as rejected:
+        checks.append({"name": rejected.check, "status": "failed"})
+        return {"ok": False, "proof": None, "checks": checks, "errorCode": rejected.code, "path": None}
+
+    if not location.exists():
+        checks.append({"name": "exists", "status": "failed"})
+        return {"ok": False, "proof": None, "checks": checks, "errorCode": "NOT_FOUND", "path": normalized}
+
+    if before_read is not None:
+        before_read(location)
+    try:
+        raw = location.read_bytes()
+    except FileNotFoundError:
+        checks.append({"name": "exists", "status": "failed"})
+        return {"ok": False, "proof": None, "checks": checks, "errorCode": "GONE", "path": normalized}
+    except OSError:
+        checks.append({"name": "exists", "status": "failed"})
+        return {"ok": False, "proof": None, "checks": checks, "errorCode": "GONE", "path": normalized}
+
+    checks.append({"name": "exists", "status": "passed"})
+    if len(raw) <= 0:
+        checks.append({"name": "bytes", "status": "failed"})
+        return {"ok": False, "proof": None, "checks": checks, "errorCode": "EMPTY", "path": normalized}
+    checks.append({"name": "bytes", "status": "passed"})
+
+    content_ok, content_checks = _content(raw, requirements)
+    checks.extend(content_checks)
+    if not content_ok:
+        return {"ok": False, "proof": None, "checks": checks, "errorCode": "CONTENT", "path": normalized}
+
+    digest = hashlib.sha256(raw).hexdigest()
+    checks.append({"name": "sha256", "status": "passed"})
+    return {
+        "ok": True,
+        "proof": {"path": normalized, "sha256": digest, "bytes": len(raw), "checks": checks},
+        "checks": checks,
+        "errorCode": None,
+        "path": normalized,
+    }
+
+
+def _verified_event(workspace, attempt, allowed_tools):
+    event = {
+        "attemptId": attempt["attemptId"],
+        "tool": attempt["tool"],
+        "state": attempt["state"],
+        "operationId": attempt["operationId"],
+        "chatId": attempt["chatId"],
+        "taskId": attempt["taskId"],
+    }
+    if attempt.get("targetPath"):
+        event["targetPath"] = attempt["targetPath"]
+    if attempt.get("errorCode"):
+        event["errorCode"] = attempt["errorCode"]
+    if attempt["state"] in ("failed", "cancelled"):
+        return event
+    if attempt["tool"] not in allowed_tools:
+        event["state"] = "failed"
+        event["errorCode"] = "UNKNOWN_ADAPTER"
+        return event
+    report = inspect(
+        workspace,
+        attempt.get("targetPath", ""),
+        attempt.get("requirements") or {},
+        before_read=attempt.get("before_read"),
+    )
+    if report["path"]:
+        event["targetPath"] = report["path"]
+    if not report["ok"]:
+        event["state"] = "failed"
+        event["errorCode"] = report["errorCode"]
+        return event
+    event["state"] = "succeeded"
+    event["proof"] = report["proof"]
+    return event
+
+
+def _locate(workspace, relative_path):
+    if not isinstance(relative_path, str) or not relative_path.strip():
+        raise _Rejected("OUTSIDE_WORKSPACE", "boundary")
+    raw = Path(relative_path)
+    if raw.is_absolute() or raw.drive:
+        raise _Rejected("OUTSIDE_WORKSPACE", "boundary")
+    root = Path(workspace).resolve()
+    current = root
+    parts = []
+    for part in raw.parts:
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if not parts:
+                raise _Rejected("OUTSIDE_WORKSPACE", "boundary")
+            parts.pop()
+            current = current.parent
+            continue
+        parts.append(part)
+        current = current / part
+        if _is_reparse(current):
+            raise _Rejected("SYMLINK", "symlink")
+        try:
+            current.relative_to(root)
+        except ValueError:
+            raise _Rejected("OUTSIDE_WORKSPACE", "boundary") from None
+    try:
+        current.relative_to(root)
+    except ValueError:
+        raise _Rejected("OUTSIDE_WORKSPACE", "boundary") from None
+    return "/".join(parts), current
+
+
+def _is_reparse(path):
+    try:
+        info = path.lstat()
+    except OSError:
+        return False
+    if stat.S_ISLNK(info.st_mode):
+        return True
+    attributes = getattr(info, "st_file_attributes", 0)
+    return bool(attributes & _REPARSE)
+
+
+def _content(raw, requirements):
+    kind = requirements.get("kind")
+    if kind == "csv":
+        return _csv(raw, requirements.get("fields") or [])
+    if kind == "json":
+        return _json(raw, requirements.get("fields") or [])
+    if kind == "txt":
+        return _txt(raw, requirements.get("contains") or [])
+    return False, [{"name": "kind", "status": "failed"}]
+
+
+def _csv(raw, fields):
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode("utf-8"))))
+    except UnicodeError:
+        return False, [{"name": "csv", "status": "failed"}]
+    if len(rows) < 2 or not _in_order(rows[0], fields):
+        return False, [{"name": "csv", "status": "failed"}]
+    return True, [{"name": "csv", "status": "passed"}]
+
+
+def _json(raw, fields):
+    try:
+        value = json.loads(raw.decode("utf-8"))
+    except (UnicodeError, json.JSONDecodeError):
+        return False, [{"name": "json", "status": "failed"}]
+    if not isinstance(value, dict) or any(field not in value for field in fields):
+        return False, [{"name": "json", "status": "failed"}]
+    return True, [{"name": "json", "status": "passed"}]
+
+
+def _txt(raw, tokens):
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeError:
+        return False, [{"name": "txt", "status": "failed"}]
+    cursor = 0
+    for token in tokens:
+        found = text.find(token, cursor)
+        if found < 0:
+            return False, [{"name": "txt", "status": "failed"}]
+        cursor = found + len(token)
+    return True, [{"name": "txt", "status": "passed"}]
+
+
+def _in_order(header, fields):
+    start = 0
+    for field in fields:
+        if field not in header[start:]:
+            return False
+        start = header.index(field, start) + 1
+    return True
+
+
+class _Rejected(Exception):
+    def __init__(self, code, check):
+        self.code = code
+        self.check = check

@@ -170,11 +170,14 @@ class VerifierTest(unittest.TestCase):
             real.mkdir()
             (real / "notes.txt").write_bytes(b"file behind junction\n")
             link = Path(root) / "link"
-            created = subprocess.run(
-                ["cmd", "/c", "mklink", "/J", str(link), str(real)],
-                capture_output=True,
-                text=True,
-            )
+            try:
+                created = subprocess.run(
+                    ["cmd", "/c", "mklink", "/J", str(link), str(real)],
+                    capture_output=True,
+                    text=True,
+                )
+            except (FileNotFoundError, OSError):
+                self.skipTest("not_evaluated: reparse point stand unavailable")
             if created.returncode != 0:
                 self.skipTest("not_evaluated: reparse point stand unavailable")
             report = inspect(root, "link/notes.txt", {"kind": "txt", "contains": ["file behind junction"]})

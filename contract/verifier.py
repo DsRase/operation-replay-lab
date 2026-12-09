@@ -12,10 +12,12 @@ _REPARSE = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
 
 
 def verify_attempts(operation, workspace, attempts, allowed_tools):
-    events = [
-        _verified_event(workspace, attempt, allowed_tools)
-        for attempt in attempts
-    ]
+    events = []
+    for index, attempt in enumerate(attempts):
+        event = _verified_event(workspace, attempt, allowed_tools)
+        event["eventId"] = attempt.get("eventId") or f"verify-{index}-{event['attemptId']}"
+        event["sequence"] = attempt["sequence"] if type(attempt.get("sequence")) is int else index
+        events.append(event)
     return fold(operation, events)
 
 

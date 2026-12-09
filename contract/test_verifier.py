@@ -164,6 +164,49 @@ class VerifierTest(unittest.TestCase):
             self.assertEqual(report["errorCode"], "GONE")
             self.assertIsNone(report["proof"])
 
+    def test_running_does_not_claim_existing_file(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "notes.txt", b"old leftover file\n")
+            result = verify_attempts(OPERATION, root, [
+                _ids(
+                    attemptId="a1",
+                    tool="write_file",
+                    state="running",
+                    targetPath="notes.txt",
+                    generation=2,
+                    requirements={"kind": "txt", "contains": ["old leftover file"]},
+                ),
+            ], ALLOWED)
+            self.assertEqual(result["state"], "running")
+            self.assertEqual(result["artifacts"], [])
+            self.assertEqual(result["attempts"][0]["state"], "running")
+            self.assertEqual(result["mechanicalVerification"]["status"], "not_evaluated")
+            self.assertEqual(result["semanticStatus"], "not_evaluated")
+
+    def test_symlink_swap_between_stat_and_read_is_rejected(self):
+        with tempfile.TemporaryDirectory() as root:
+            notes = Path(root) / "notes.txt"
+            notes.write_bytes(b"original notes text\n")
+            other = Path(root) / "other.txt"
+            other.write_bytes(b"file behind symlink\n")
+
+            def swap(path):
+                os.remove(path)
+                try:
+                    os.symlink(other, path)
+                except OSError as error:
+                    self.skipTest(f"not_evaluated: file symlink stand unavailable ({error.errno})")
+
+            report = inspect(
+                root,
+                "notes.txt",
+                {"kind": "txt", "contains": ["original notes text"]},
+                before_read=swap,
+            )
+            self.assertFalse(report["ok"])
+            self.assertEqual(report["errorCode"], "SYMLINK")
+            self.assertIsNone(report["proof"])
+
     def test_reparse_point_is_rejected(self):
         with tempfile.TemporaryDirectory() as root:
             real = Path(root) / "real"

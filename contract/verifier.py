@@ -1,4 +1,5 @@
 import csv
+import errno
 import hashlib
 import io
 import json
@@ -17,11 +18,12 @@ def verify_attempts(operation, workspace, attempts, allowed_tools):
         event = _verified_event(workspace, attempt, allowed_tools)
         event["eventId"] = attempt.get("eventId") or f"verify-{index}-{event['attemptId']}"
         event["sequence"] = attempt["sequence"] if type(attempt.get("sequence")) is int else index
+        event["generation"] = attempt["generation"] if type(attempt.get("generation")) is int else 0
         events.append(event)
     return fold(operation, events)
 
 
-def inspect(workspace, relative_path, requirements, before_read=None):
+def inspect(workspace, relative_path, requirements, before_read=None, attempt_id=None, generation=None):
     checks = []
     try:
         normalized, location = _locate(workspace, relative_path)
@@ -35,14 +37,18 @@ def inspect(workspace, relative_path, requirements, before_read=None):
 
     if before_read is not None:
         before_read(location)
+
     try:
-        raw = location.read_bytes()
-    except FileNotFoundError:
-        checks.append({"name": "exists", "status": "failed"})
-        return {"ok": False, "proof": None, "checks": checks, "errorCode": "GONE", "path": normalized}
-    except OSError:
-        checks.append({"name": "exists", "status": "failed"})
-        return {"ok": False, "proof": None, "checks": checks, "errorCode": "GONE", "path": normalized}
+        raw = _read_handle(location)
+    except _Rejected as rejected:
+        checks.append({"name": rejected.check, "status": "failed"})
+        return {
+            "ok": False,
+            "proof": None,
+            "checks": checks,
+            "errorCode": rejected.code,
+            "path": normalized,
+        }
 
     checks.append({"name": "exists", "status": "passed"})
     if len(raw) <= 0:
@@ -57,9 +63,14 @@ def inspect(workspace, relative_path, requirements, before_read=None):
 
     digest = hashlib.sha256(raw).hexdigest()
     checks.append({"name": "sha256", "status": "passed"})
+    proof = {"path": normalized, "sha256": digest, "bytes": len(raw), "checks": checks}
+    if isinstance(attempt_id, str) and attempt_id:
+        proof["attemptId"] = attempt_id
+    if type(generation) is int:
+        proof["generation"] = generation
     return {
         "ok": True,
-        "proof": {"path": normalized, "sha256": digest, "bytes": len(raw), "checks": checks},
+        "proof": proof,
         "checks": checks,
         "errorCode": None,
         "path": normalized,
@@ -79,17 +90,20 @@ def _verified_event(workspace, attempt, allowed_tools):
         event["targetPath"] = attempt["targetPath"]
     if attempt.get("errorCode"):
         event["errorCode"] = attempt["errorCode"]
-    if attempt["state"] in ("failed", "cancelled"):
+    if attempt["state"] in ("failed", "cancelled", "running"):
         return event
     if attempt["tool"] not in allowed_tools:
         event["state"] = "failed"
         event["errorCode"] = "UNKNOWN_ADAPTER"
         return event
+    generation = attempt["generation"] if type(attempt.get("generation")) is int else 0
     report = inspect(
         workspace,
         attempt.get("targetPath", ""),
         attempt.get("requirements") or {},
         before_read=attempt.get("before_read"),
+        attempt_id=attempt["attemptId"],
+        generation=generation,
     )
     if report["path"]:
         event["targetPath"] = report["path"]
@@ -100,6 +114,49 @@ def _verified_event(workspace, attempt, allowed_tools):
     event["state"] = "succeeded"
     event["proof"] = report["proof"]
     return event
+
+
+def _read_handle(path):
+    if _is_reparse(path):
+        raise _Rejected("SYMLINK", "symlink")
+    flags = os.O_RDONLY
+    if hasattr(os, "O_BINARY"):
+        flags |= os.O_BINARY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        fd = os.open(str(path), flags)
+    except FileNotFoundError as error:
+        raise _Rejected("GONE", "exists") from error
+    except OSError as error:
+        if error.errno in (getattr(errno, "ELOOP", -1), getattr(errno, "EMLINK", -1)):
+            raise _Rejected("SYMLINK", "symlink") from error
+        raise _Rejected("GONE", "exists") from error
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
+            raise _Rejected("SYMLINK", "symlink")
+        attributes = getattr(info, "st_file_attributes", 0)
+        if attributes & _REPARSE:
+            raise _Rejected("SYMLINK", "symlink")
+        if _is_reparse(path):
+            raise _Rejected("SYMLINK", "symlink")
+        try:
+            path_info = path.lstat()
+        except OSError as error:
+            raise _Rejected("GONE", "exists") from error
+        if getattr(info, "st_ino", 0) and getattr(path_info, "st_ino", 0):
+            if (info.st_ino, info.st_dev) != (path_info.st_ino, path_info.st_dev):
+                raise _Rejected("GONE", "exists")
+        chunks = []
+        while True:
+            chunk = os.read(fd, 65536)
+            if not chunk:
+                break
+            chunks.append(chunk)
+        return b"".join(chunks)
+    finally:
+        os.close(fd)
 
 
 def _locate(workspace, relative_path):

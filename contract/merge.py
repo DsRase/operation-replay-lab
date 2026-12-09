@@ -6,6 +6,7 @@ _ATTEMPT_STATES = {"running", "succeeded", "failed", "cancelled"}
 
 def fold(operation, events):
     attempts = {}
+    generations = {}
     errors = []
     objects = {}
     seen_ids = set()
@@ -26,12 +27,18 @@ def fold(operation, events):
             continue
         seen_ids.add(event_id)
         current = attempts.get(event["attemptId"])
-        if current is not None and not _compatible(current, event):
-            diagnostic = True
-            errors.append({"code": "CONFLICTING_ATTEMPT", "stage": "validate"})
-            continue
+        if current is not None:
+            if generations[event["attemptId"]] != event["generation"]:
+                diagnostic = True
+                errors.append({"code": "CONFLICTING_ATTEMPT", "stage": "validate"})
+                continue
+            if not _compatible(current, event):
+                diagnostic = True
+                errors.append({"code": "CONFLICTING_ATTEMPT", "stage": "validate"})
+                continue
         if current is None:
             attempts[event["attemptId"]] = _attempt(event)
+            generations[event["attemptId"]] = event["generation"]
         else:
             current["state"] = event["state"]
             if event.get("targetPath"):
@@ -118,6 +125,8 @@ def _problem(event):
         return "MALFORMED_EVENT"
     if type(event.get("sequence")) is not int:
         return "MALFORMED_EVENT"
+    if type(event.get("generation")) is not int:
+        return "MALFORMED_EVENT"
     for key in ("attemptId", "tool", "state"):
         value = event.get(key)
         if not isinstance(value, str) or not value:
@@ -159,7 +168,7 @@ def _apply_path(event, objects):
     if not isinstance(path, str) or not path:
         return
     slot = objects.setdefault(path, {"status": "open", "artifact": None})
-    if _proof_ok(event.get("proof"), path):
+    if _proof_ok(event.get("proof"), path, event):
         proof = event["proof"]
         slot["status"] = "proven"
         slot["artifact"] = {
@@ -173,8 +182,12 @@ def _apply_path(event, objects):
         slot["artifact"] = None
 
 
-def _proof_ok(proof, target):
+def _proof_ok(proof, target, event):
     if not isinstance(proof, dict) or proof.get("path") != target:
+        return False
+    if proof.get("attemptId") != event.get("attemptId"):
+        return False
+    if proof.get("generation") != event.get("generation"):
         return False
     if type(proof.get("bytes")) is not int or proof["bytes"] <= 0:
         return False

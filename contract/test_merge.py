@@ -5,10 +5,11 @@ from contract.merge import fold
 OPERATION = {"operationId": "op-1", "chatId": "chat-1", "taskId": "task-1"}
 
 
-def proven(path, attempt_id, tool, sequence=1, event_id=None):
+def proven(path, attempt_id, tool, sequence=1, event_id=None, generation=1):
     return {
         "eventId": event_id or f"e-{attempt_id}-{sequence}-ok",
         "sequence": sequence,
+        "generation": generation,
         "attemptId": attempt_id,
         "tool": tool,
         "targetPath": path,
@@ -21,14 +22,17 @@ def proven(path, attempt_id, tool, sequence=1, event_id=None):
             "sha256": "ab" * 32,
             "bytes": 20,
             "checks": [{"name": "nonempty", "status": "passed"}],
+            "attemptId": attempt_id,
+            "generation": generation,
         },
     }
 
 
-def failed(path, attempt_id, tool, error_code, sequence=1, event_id=None):
+def failed(path, attempt_id, tool, error_code, sequence=1, event_id=None, generation=1):
     return {
         "eventId": event_id or f"e-{attempt_id}-{sequence}-fail",
         "sequence": sequence,
+        "generation": generation,
         "attemptId": attempt_id,
         "tool": tool,
         "targetPath": path,
@@ -69,6 +73,7 @@ class TestMerge(unittest.TestCase):
         events = [{
             "eventId": "e-stop-1",
             "sequence": 1,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "stop",
             "state": "cancelled",
@@ -106,6 +111,7 @@ class TestMerge(unittest.TestCase):
         without_proof = {
             "eventId": "e-a1-1-claim",
             "sequence": 1,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "succeeded",
@@ -168,6 +174,26 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["state"], "failed")
         self.assertEqual(result["mechanicalVerification"]["status"], "failed")
 
+    def test_proof_must_match_attempt_and_generation(self):
+        wrong_attempt = proven("report.csv", "a1", "write_file", sequence=1, generation=1)
+        wrong_attempt["proof"]["attemptId"] = "a-other"
+        result = fold(OPERATION, [wrong_attempt])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+
+        wrong_generation = proven("report.csv", "a1", "write_file", sequence=1, generation=1)
+        wrong_generation["proof"]["generation"] = 99
+        result = fold(OPERATION, [wrong_generation])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+
+        reused = proven("report.csv", "a2", "write_file", sequence=1, generation=2)
+        reused["proof"]["attemptId"] = "a1"
+        reused["proof"]["generation"] = 1
+        result = fold(OPERATION, [reused])
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["artifacts"], [])
+
     def test_malformed_event_does_not_raise(self):
         result = fold(OPERATION, [{
             "tool": "write_file",
@@ -219,6 +245,7 @@ class TestMerge(unittest.TestCase):
             {
                 "eventId": "e-stop-1",
                 "sequence": 1,
+                "generation": 1,
                 "attemptId": "a1",
                 "tool": "stop",
                 "state": "cancelled",
@@ -234,6 +261,7 @@ class TestMerge(unittest.TestCase):
         running = {
             "eventId": "e-a1-1-run",
             "sequence": 1,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "running",
@@ -252,6 +280,7 @@ class TestMerge(unittest.TestCase):
         running = {
             "eventId": "e-a1-1-run",
             "sequence": 1,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "running",
@@ -270,6 +299,7 @@ class TestMerge(unittest.TestCase):
         running = {
             "eventId": "e-a1-1-run",
             "sequence": 1,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "running",
@@ -279,6 +309,7 @@ class TestMerge(unittest.TestCase):
         cancelled = {
             "eventId": "e-a1-2-cancel",
             "sequence": 2,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "cancelled",
@@ -311,6 +342,7 @@ class TestMerge(unittest.TestCase):
         result = fold(OPERATION, [{
             "eventId": "e-a1-1-bad-path",
             "sequence": 1,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "succeeded",
@@ -326,6 +358,7 @@ class TestMerge(unittest.TestCase):
         result = fold(OPERATION, [{
             "eventId": "e-a1-1-banana",
             "sequence": 1,
+            "generation": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "BANANA",

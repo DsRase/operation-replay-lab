@@ -8,11 +8,12 @@ def fold(operation, events):
     attempts = {}
     errors = []
     objects = {}
-    seen = set()
+    seen_ids = set()
     cancelled = False
     diagnostic = False
 
-    for event in events:
+    ordered = sorted(enumerate(events), key=lambda item: _sort_key(item[1], item[0]))
+    for _, event in ordered:
         if cancelled or not _same_operation(operation, event):
             continue
         problem = _problem(event)
@@ -20,10 +21,10 @@ def fold(operation, events):
             diagnostic = True
             errors.append({"code": problem, "stage": "validate"})
             continue
-        signature = _signature(event)
-        if signature in seen:
+        event_id = event["eventId"]
+        if event_id in seen_ids:
             continue
-        seen.add(signature)
+        seen_ids.add(event_id)
         current = attempts.get(event["attemptId"])
         if current is not None and not _compatible(current, event):
             diagnostic = True
@@ -96,6 +97,13 @@ def fold(operation, events):
     }
 
 
+def _sort_key(event, index):
+    sequence = event.get("sequence")
+    if type(sequence) is int:
+        return (0, sequence, str(event.get("eventId") or ""), index)
+    return (1, index, "", index)
+
+
 def _same_operation(operation, event):
     return (
         event.get("operationId") == operation["operationId"]
@@ -105,6 +113,11 @@ def _same_operation(operation, event):
 
 
 def _problem(event):
+    event_id = event.get("eventId")
+    if not isinstance(event_id, str) or not event_id:
+        return "MALFORMED_EVENT"
+    if type(event.get("sequence")) is not int:
+        return "MALFORMED_EVENT"
     for key in ("attemptId", "tool", "state"):
         value = event.get(key)
         if not isinstance(value, str) or not value:
@@ -114,30 +127,6 @@ def _problem(event):
     if event["state"] not in _ATTEMPT_STATES:
         return "INVALID_STATE"
     return None
-
-
-def _signature(event):
-    proof = event.get("proof")
-    if isinstance(proof, dict):
-        checks = proof.get("checks")
-        if isinstance(checks, list):
-            check_key = tuple(
-                (item.get("name"), item.get("status")) if isinstance(item, dict) else None
-                for item in checks
-            )
-        else:
-            check_key = None
-        proof_key = (proof.get("path"), proof.get("sha256"), proof.get("bytes"), check_key)
-    else:
-        proof_key = None
-    return (
-        event.get("attemptId"),
-        event.get("tool"),
-        event.get("state"),
-        event.get("targetPath"),
-        event.get("errorCode"),
-        proof_key,
-    )
 
 
 def _compatible(previous, event):

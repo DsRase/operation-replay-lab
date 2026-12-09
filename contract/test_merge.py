@@ -5,8 +5,10 @@ from contract.merge import fold
 OPERATION = {"operationId": "op-1", "chatId": "chat-1", "taskId": "task-1"}
 
 
-def proven(path, attempt_id, tool):
+def proven(path, attempt_id, tool, sequence=1, event_id=None):
     return {
+        "eventId": event_id or f"e-{attempt_id}-{sequence}-ok",
+        "sequence": sequence,
         "attemptId": attempt_id,
         "tool": tool,
         "targetPath": path,
@@ -23,8 +25,10 @@ def proven(path, attempt_id, tool):
     }
 
 
-def failed(path, attempt_id, tool, error_code):
+def failed(path, attempt_id, tool, error_code, sequence=1, event_id=None):
     return {
+        "eventId": event_id or f"e-{attempt_id}-{sequence}-fail",
+        "sequence": sequence,
         "attemptId": attempt_id,
         "tool": tool,
         "targetPath": path,
@@ -37,8 +41,8 @@ def failed(path, attempt_id, tool, error_code):
 class TestMerge(unittest.TestCase):
     def test_fail_then_proven_success_keeps_the_error(self):
         events = [
-            failed("report.csv", "a1", "save_table_plan", "NO_PROJECT"),
-            proven("report.csv", "a2", "write_file"),
+            failed("report.csv", "a1", "save_table_plan", "NO_PROJECT", sequence=1),
+            proven("report.csv", "a2", "write_file", sequence=2),
         ]
         result = fold(OPERATION, events)
         self.assertEqual(result["state"], "succeeded")
@@ -50,8 +54,8 @@ class TestMerge(unittest.TestCase):
 
     def test_one_proven_and_one_failed_is_partial(self):
         events = [
-            proven("report.csv", "a1", "write_file"),
-            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
+            proven("report.csv", "a1", "write_file", sequence=1),
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED", sequence=2),
         ]
         result = fold(OPERATION, events)
         self.assertEqual(result["state"], "partial")
@@ -63,6 +67,8 @@ class TestMerge(unittest.TestCase):
 
     def test_stop_is_cancelled(self):
         events = [{
+            "eventId": "e-stop-1",
+            "sequence": 1,
             "attemptId": "a1",
             "tool": "stop",
             "state": "cancelled",
@@ -75,7 +81,7 @@ class TestMerge(unittest.TestCase):
         self.assertNotIn("assistantMessage", result)
 
     def test_foreign_operation_is_ignored(self):
-        event = proven("notes.txt", "a1", "export_table")
+        event = proven("notes.txt", "a1", "export_table", sequence=1)
         event["operationId"] = "op-other"
         result = fold(OPERATION, [event])
         self.assertEqual(result["state"], "running")
@@ -86,8 +92,8 @@ class TestMerge(unittest.TestCase):
 
     def test_late_failure_keeps_proven_artifact(self):
         events = [
-            proven("slides.pptx", "a1", "write_file"),
-            failed("slides.pptx", "a2", "save_table_plan", "LATE_WRITE_FAILED"),
+            proven("slides.pptx", "a1", "write_file", sequence=1),
+            failed("slides.pptx", "a2", "save_table_plan", "LATE_WRITE_FAILED", sequence=2),
         ]
         result = fold(OPERATION, events)
         self.assertEqual(result["state"], "succeeded")
@@ -98,6 +104,8 @@ class TestMerge(unittest.TestCase):
 
     def test_success_claim_without_proof_is_failed(self):
         without_proof = {
+            "eventId": "e-a1-1-claim",
+            "sequence": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "succeeded",
@@ -110,7 +118,7 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["mechanicalVerification"]["status"], "failed")
         self.assertEqual(result["semanticStatus"], "not_evaluated")
 
-        zero_bytes = proven("empty.txt", "a1", "write_file")
+        zero_bytes = proven("empty.txt", "a1", "write_file", sequence=1)
         zero_bytes["proof"]["bytes"] = 0
         result = fold(OPERATION, [zero_bytes])
         self.assertEqual(result["state"], "failed")
@@ -119,12 +127,12 @@ class TestMerge(unittest.TestCase):
 
     def test_tool_rename_and_order_do_not_change_outcome(self):
         forward = fold(OPERATION, [
-            proven("report.csv", "a1", "write_file"),
-            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
+            proven("report.csv", "a1", "write_file", sequence=1),
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED", sequence=2),
         ])
         backward = fold(OPERATION, [
-            failed("first.txt", "a2", "other_writer", "SECOND_WRITE_FAILED"),
-            proven("report.csv", "a1", "save_table_plan"),
+            failed("first.txt", "a2", "other_writer", "SECOND_WRITE_FAILED", sequence=2),
+            proven("report.csv", "a1", "save_table_plan", sequence=1),
         ])
         self.assertEqual(forward["state"], "partial")
         self.assertEqual(backward["state"], forward["state"])
@@ -143,7 +151,7 @@ class TestMerge(unittest.TestCase):
         )
 
     def test_empty_checks_and_bad_sha_are_not_proof(self):
-        event = proven("report.csv", "a1", "write_file")
+        event = proven("report.csv", "a1", "write_file", sequence=1)
         event["proof"]["checks"] = []
         event["proof"]["sha256"] = "not-a-sha"
         result = fold(OPERATION, [event])
@@ -153,7 +161,7 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["semanticStatus"], "not_evaluated")
 
     def test_proof_path_must_match_target(self):
-        event = proven("report.csv", "a1", "write_file")
+        event = proven("report.csv", "a1", "write_file", sequence=1)
         event["proof"]["path"] = "other.csv"
         result = fold(OPERATION, [event])
         self.assertEqual(result["artifacts"], [])
@@ -174,19 +182,19 @@ class TestMerge(unittest.TestCase):
 
     def test_serialized_result_does_not_depend_on_attempt_order(self):
         forward = fold(OPERATION, [
-            proven("report.csv", "a1", "write_file"),
-            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
+            proven("report.csv", "a1", "write_file", sequence=1),
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED", sequence=2),
         ])
         backward = fold(OPERATION, [
-            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED"),
-            proven("report.csv", "a1", "write_file"),
+            failed("first.txt", "a2", "export_notes", "SECOND_WRITE_FAILED", sequence=2),
+            proven("report.csv", "a1", "write_file", sequence=1),
         ])
         self.assertEqual(backward, forward)
 
     def test_conflicting_duplicate_attempt_is_diagnosed(self):
         result = fold(OPERATION, [
-            failed("report.csv", "a1", "write_file", "NO_PROJECT"),
-            proven("notes.txt", "a1", "export_notes"),
+            failed("report.csv", "a1", "write_file", "NO_PROJECT", sequence=1),
+            proven("notes.txt", "a1", "export_notes", sequence=2),
         ])
         self.assertEqual(result["state"], "failed")
         self.assertEqual(result["artifacts"], [])
@@ -197,8 +205,8 @@ class TestMerge(unittest.TestCase):
 
     def test_contradictory_events_of_one_attempt_are_diagnosed(self):
         result = fold(OPERATION, [
-            proven("report.csv", "a1", "write_file"),
-            failed("report.csv", "a1", "write_file", "LATE_WRITE_FAILED"),
+            proven("report.csv", "a1", "write_file", sequence=1),
+            failed("report.csv", "a1", "write_file", "LATE_WRITE_FAILED", sequence=2),
         ])
         self.assertEqual(result["state"], "failed")
         self.assertIn("CONFLICTING_ATTEMPT", [item["code"] for item in result["errors"]])
@@ -209,12 +217,14 @@ class TestMerge(unittest.TestCase):
     def test_cancel_is_final(self):
         result = fold(OPERATION, [
             {
+                "eventId": "e-stop-1",
+                "sequence": 1,
                 "attemptId": "a1",
                 "tool": "stop",
                 "state": "cancelled",
                 **OPERATION,
             },
-            proven("report.csv", "a2", "write_file"),
+            proven("report.csv", "a2", "write_file", sequence=2),
         ])
         self.assertEqual(result["state"], "cancelled")
         self.assertEqual(result["artifacts"], [])
@@ -222,13 +232,15 @@ class TestMerge(unittest.TestCase):
 
     def test_running_then_succeeded_updates_the_attempt(self):
         running = {
+            "eventId": "e-a1-1-run",
+            "sequence": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "running",
             "targetPath": "report.csv",
             **OPERATION,
         }
-        result = fold(OPERATION, [running, proven("report.csv", "a1", "write_file")])
+        result = fold(OPERATION, [running, proven("report.csv", "a1", "write_file", sequence=2)])
         self.assertEqual(result["state"], "succeeded")
         self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
         self.assertEqual(result["attempts"][0]["state"], "succeeded")
@@ -236,8 +248,28 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["errors"], [])
         self.assertEqual(result["mechanicalVerification"]["status"], "passed")
 
+    def test_lifecycle_reverse_arrival_order_uses_sequence(self):
+        running = {
+            "eventId": "e-a1-1-run",
+            "sequence": 1,
+            "attemptId": "a1",
+            "tool": "write_file",
+            "state": "running",
+            "targetPath": "report.csv",
+            **OPERATION,
+        }
+        success = proven("report.csv", "a1", "write_file", sequence=2, event_id="e-a1-2-ok")
+        forward = fold(OPERATION, [running, success])
+        backward = fold(OPERATION, [success, running])
+        self.assertEqual(forward["state"], "succeeded")
+        self.assertEqual(backward, forward)
+        self.assertEqual(backward["attempts"][0]["state"], "succeeded")
+        self.assertEqual([item["path"] for item in backward["artifacts"]], ["report.csv"])
+
     def test_running_then_cancelled_updates_the_attempt(self):
         running = {
+            "eventId": "e-a1-1-run",
+            "sequence": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "running",
@@ -245,6 +277,8 @@ class TestMerge(unittest.TestCase):
             **OPERATION,
         }
         cancelled = {
+            "eventId": "e-a1-2-cancel",
+            "sequence": 2,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "cancelled",
@@ -258,7 +292,7 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["mechanicalVerification"]["status"], "not_evaluated")
 
     def test_exact_duplicate_is_ignored(self):
-        event = proven("report.csv", "a1", "write_file")
+        event = proven("report.csv", "a1", "write_file", sequence=1)
         result = fold(OPERATION, [event, dict(event)])
         self.assertEqual(result["state"], "succeeded")
         self.assertEqual([item["attemptId"] for item in result["attempts"]], ["a1"])
@@ -266,7 +300,7 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(result["errors"], [])
 
     def test_bool_bytes_are_not_proof(self):
-        event = proven("report.csv", "a1", "write_file")
+        event = proven("report.csv", "a1", "write_file", sequence=1)
         event["proof"]["bytes"] = True
         result = fold(OPERATION, [event])
         self.assertEqual(result["state"], "failed")
@@ -275,6 +309,8 @@ class TestMerge(unittest.TestCase):
 
     def test_list_target_path_does_not_raise(self):
         result = fold(OPERATION, [{
+            "eventId": "e-a1-1-bad-path",
+            "sequence": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "succeeded",
@@ -288,6 +324,8 @@ class TestMerge(unittest.TestCase):
 
     def test_unknown_state_is_rejected(self):
         result = fold(OPERATION, [{
+            "eventId": "e-a1-1-banana",
+            "sequence": 1,
             "attemptId": "a1",
             "tool": "write_file",
             "state": "BANANA",

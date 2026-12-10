@@ -1,0 +1,12 @@
+{
+  "eventId": "evt-running-001",
+  "sequence": 1,
+  "generation": 1,
+  "attemptId": "a1",
+  "tool": "write_file",
+  "state": "running",
+  "targetPath": "report.csv",
+  "operationId": "op-1",
+  "chatId": "chat-1",
+  "taskId": "task-1"
+}

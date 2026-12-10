@@ -1,0 +1,35 @@
+{
+  "id": "csv-created",
+  "request": "Create result.csv with columns name,email and exactly two rows: Alice,a@example.test and Bob,b@example.test.",
+  "mock": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "result.csv",
+        "fixture": "csv"
+      }
+    ]
+  },
+  "expected": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "result.csv",
+        "csvRows": [
+          [
+            "name",
+            "email"
+          ],
+          [
+            "Alice",
+            "a@example.test"
+          ],
+          [
+            "Bob",
+            "b@example.test"
+          ]
+        ]
+      }
+    ]
+  }
+}

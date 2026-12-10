@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plic.practice.operation-event.v2-proposal",
+  "title": "Operation event v2 proposal",
+  "description": "Input event for fold. v1 result schema stays unchanged. Migration: required eventId (dedup), sequence (canonical order), generation (attempt write cycle). Proof must carry the same attemptId and generation. Consumers sort by sequence; duplicate eventId is ignored. Verifier reads through a race-resistant handle and does not promote running to succeeded from a leftover file.",
+  "type": "object",
+  "required": ["eventId", "sequence", "generation", "attemptId", "tool", "state", "operationId", "chatId", "taskId"],
+  "properties": {
+    "eventId": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer", "minimum": 0},
+    "generation": {"type": "integer", "minimum": 0},
+    "attemptId": {"type": "string", "minLength": 1},
+    "tool": {"type": "string", "minLength": 1},
+    "state": {"enum": ["running", "succeeded", "failed", "cancelled"]},
+    "targetPath": {"type": "string"},
+    "errorCode": {"type": "string"},
+    "operationId": {"type": "string", "minLength": 1},
+    "chatId": {"type": "string", "minLength": 1},
+    "taskId": {"type": "string", "minLength": 1},
+    "proof": {
+      "type": "object",
+      "required": ["path", "sha256", "bytes", "checks", "attemptId", "generation"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "attemptId": {"type": "string", "minLength": 1},
+        "generation": {"type": "integer", "minimum": 0},
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "status"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "status": {"enum": ["passed", "failed", "not_evaluated"]},
+              "detail": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "requirements": {"type": "object"}
+  },
+  "additionalProperties": false
+}

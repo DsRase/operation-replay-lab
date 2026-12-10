@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "status",
+    "--porcelain=v1",
+    "--untracked-files=all"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/git-before.stdout.log",
+  "stderr": "evidence/final/logs/git-before.stderr.log"
+}

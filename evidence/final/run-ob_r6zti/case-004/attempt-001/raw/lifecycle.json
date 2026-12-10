@@ -1,0 +1,8 @@
+{
+  "chatId": "chat-004",
+  "taskId": "301d5a30-d8e4-4462-9c6d-f44ede27a4a4",
+  "operationId": "229df5b2-96b6-44e7-beea-4c16a2f3eea0",
+  "outcome": "cancelled",
+  "seed": 0,
+  "adapter": "local-mock"
+}

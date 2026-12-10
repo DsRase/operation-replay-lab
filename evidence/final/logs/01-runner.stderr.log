@@ -1,0 +1,21 @@
+test_csv_positive_corrupted_empty_and_missing (test_runner.ReplayTests.test_csv_positive_corrupted_empty_and_missing)
+Csv positive corrupted empty and missing. ... ok
+test_invalid_cases_produce_summary (test_runner.ReplayTests.test_invalid_cases_produce_summary)
+Invalid cases produce summary. ... ok
+test_invalid_csv_rows_rejected (test_runner.ReplayTests.test_invalid_csv_rows_rejected) ... ok
+test_invalid_slide_count_rejected (test_runner.ReplayTests.test_invalid_slide_count_rejected) ... ok
+test_multiline_csv (test_runner.ReplayTests.test_multiline_csv)
+Multiline csv. ... ok
+test_six_cases_and_separate_runs (test_runner.ReplayTests.test_six_cases_and_separate_runs)
+Six cases and separate runs. ... ok
+test_unknown_and_empty_expectations (test_runner.ReplayTests.test_unknown_and_empty_expectations)
+Unknown and empty expectations. ... ok
+test_workspace_escape_rejected (test_runner.ReplayTests.test_workspace_escape_rejected)
+Workspace escape rejected. ... ok
+test_xml_and_slide_count_without_zip_members (test_runner.ReplayTests.test_xml_and_slide_count_without_zip_members)
+Xml and slide count without zip members. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.061s
+
+OK

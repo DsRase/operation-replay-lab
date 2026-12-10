@@ -1,0 +1,17 @@
+[
+  {
+    "id": "csv-created",
+    "attempt": 1,
+    "rawPath": "case-001/attempt-001/raw",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated",
+    "chatId": "chat-001",
+    "taskId": "a8ab1629-d444-4abf-96f2-381fdca1b75b",
+    "operationId": "b232c022-4f08-47b4-9e11-c21241de0d8f",
+    "outcome": "succeeded",
+    "seed": 0,
+    "adapter": "local-mock"
+  }
+]

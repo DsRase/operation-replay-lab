@@ -1,0 +1,19 @@
+[
+  {
+    "id": "partial-two-files",
+    "attempt": 1,
+    "rawPath": "case-005/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-005",
+    "taskId": "38c88c60-2611-46ff-9a1b-5c79d2d1aa1d",
+    "operationId": "316c9519-3573-4773-8849-e5d3c691d19d",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "chatId": "chat-001",
+  "taskId": "a8ab1629-d444-4abf-96f2-381fdca1b75b",
+  "operationId": "b232c022-4f08-47b4-9e11-c21241de0d8f",
+  "state": "succeeded",
+  "attempts": [],
+  "artifacts": [
+    {
+      "path": "result.csv",
+      "bytes": 51,
+      "sha256": "da91c5d1c954c6ea240c48cf33fd3518a01cc9197f23f8c191110bef29c58221"
+    }
+  ],
+  "errors": [],
+  "mechanicalVerification": {
+    "status": "not_evaluated",
+    "checks": []
+  },
+  "semanticStatus": "not_evaluated",
+  "assistantMessage": false
+}

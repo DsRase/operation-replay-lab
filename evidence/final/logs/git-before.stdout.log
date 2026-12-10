@@ -1,0 +1,40 @@
+ M .gitignore
+ M CASE_SCHEMA.md
+ M README.md
+ M demo_corruption.py
+ M replay/cases.json
+ M replay/runner.py
+ M run_replay.py
+?? 00_START_HERE_RU.md
+?? 01_PROBLEM_AND_BASELINE_RU.md
+?? 02_ARCHITECTURE_RU.md
+?? 03_BUILD_AND_RUN_RU.md
+?? 04_TEST_PLAN_RU.md
+?? 05_RESULTS_RU.md
+?? 06_SECURITY_AND_PRIVACY_RU.md
+?? 07_LIMITATIONS_RU.md
+?? ADAPTER_CONTRACT.md
+?? AGENT_NOTES.md
+?? COMMITS.txt
+?? LIMITATIONS.md
+?? REPORT_RU.md
+?? THIRD_PARTY.md
+?? contract/__init__.py
+?? contract/merge.py
+?? contract/test_merge.py
+?? contract/test_verifier.py
+?? contract/verifier.py
+?? contracts/operation-event-v2-proposal.schema.json
+?? evidence/final/logs/preflight.json
+?? evidence/final/logs/preflight.stderr.log
+?? evidence/final/logs/preflight.stdout.log
+?? handoff/verification.template.json
+?? replay/ADAPTER_CONTRACT.md
+?? replay/CASE_SCHEMA.md
+?? replay/HANDOFF_RU.md
+?? replay/replay_adapters.py
+?? replay/replay_evidence.py
+?? tests/__init__.py
+?? tests/test_build_handoff.py
+?? tests/test_replay_lifecycle.py
+?? tools/build_handoff.py

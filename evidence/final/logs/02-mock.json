@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3.12",
+    "run_replay.py",
+    "--cases",
+    "replay/cases.json",
+    "--output",
+    "evidence/final"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/02-mock.stdout.log",
+  "stderr": "evidence/final/logs/02-mock.stderr.log"
+}

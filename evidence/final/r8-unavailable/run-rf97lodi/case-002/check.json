@@ -1,0 +1,19 @@
+[
+  {
+    "id": "docx-created",
+    "attempt": 1,
+    "rawPath": "case-002/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-002",
+    "taskId": "f3c125c9-6886-4591-8600-9984ae7ed5eb",
+    "operationId": "15fecf9c-fcd0-4291-a42e-dbd8c04d7af6",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  }
+]

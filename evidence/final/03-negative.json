@@ -1,0 +1,50 @@
+{
+  "corruption": "pass",
+  "good": {
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  "bad": {
+    "signal": "fail",
+    "problems": [
+      "result.csv: expected CSV rows [['product', 'price'], ['apple', '100']], got [['product', 'price'], ['apple', '200']]"
+    ],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  "evidence": "evidence/corruption/run-nw66ynbb",
+  "r8": "not_evaluated",
+  "unavailable_contract": "pass",
+  "unavailable_exit": 0,
+  "lifecycle_hidden": "covered by 01-new, not duplicated",
+  "records": [
+    {
+      "command": [
+        "python3.12",
+        "demo_corruption.py"
+      ],
+      "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+      "exit_code": 0,
+      "stdout": "evidence/final/logs/03-corruption.stdout.log",
+      "stderr": "evidence/final/logs/03-corruption.stderr.log"
+    },
+    {
+      "command": [
+        "python3.12",
+        "run_replay.py",
+        "--cases",
+        "replay/cases.json",
+        "--adapter",
+        "r8",
+        "--output",
+        "evidence/final/r8-unavailable"
+      ],
+      "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+      "exit_code": 0,
+      "stdout": "evidence/final/logs/03-r8-unavailable.stdout.log",
+      "stderr": "evidence/final/logs/03-r8-unavailable.stderr.log"
+    }
+  ]
+}

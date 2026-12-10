@@ -1,0 +1,26 @@
+{
+  "request": "Create first.txt containing first artifact and a second file.",
+  "model": {
+    "seed": 0
+  },
+  "identity": {
+    "chatId": "chat-005",
+    "taskId": "38c88c60-2611-46ff-9a1b-5c79d2d1aa1d",
+    "operationId": "316c9519-3573-4773-8849-e5d3c691d19d"
+  },
+  "mock": {
+    "state": "partial",
+    "artifacts": [
+      {
+        "path": "first.txt",
+        "fixture": "text"
+      }
+    ],
+    "errors": [
+      {
+        "code": "SECOND_WRITE_FAILED",
+        "stage": "write"
+      }
+    ]
+  }
+}

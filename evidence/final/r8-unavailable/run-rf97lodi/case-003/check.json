@@ -1,0 +1,19 @@
+[
+  {
+    "id": "pptx-created",
+    "attempt": 1,
+    "rawPath": "case-003/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-003",
+    "taskId": "10c6394d-7585-4cd6-971b-dee3717d9d9b",
+    "operationId": "6ab1ca58-3a62-4183-a4f1-0312a29ded80",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  }
+]

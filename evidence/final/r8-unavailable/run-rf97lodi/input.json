@@ -1,0 +1,163 @@
+[
+  {
+    "id": "csv-created",
+    "request": "Create result.csv with columns name,email and exactly two rows: Alice,a@example.test and Bob,b@example.test.",
+    "mock": {
+      "state": "succeeded",
+      "artifacts": [
+        {
+          "path": "result.csv",
+          "fixture": "csv"
+        }
+      ]
+    },
+    "expected": {
+      "state": "succeeded",
+      "artifacts": [
+        {
+          "path": "result.csv",
+          "csvRows": [
+            [
+              "name",
+              "email"
+            ],
+            [
+              "Alice",
+              "a@example.test"
+            ],
+            [
+              "Bob",
+              "b@example.test"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "docx-created",
+    "request": "Create report.docx with the sections Introduction and Results.",
+    "mock": {
+      "state": "succeeded",
+      "artifacts": [
+        {
+          "path": "report.docx",
+          "fixture": "docx"
+        }
+      ]
+    },
+    "expected": {
+      "state": "succeeded",
+      "artifacts": [
+        {
+          "path": "report.docx",
+          "zipMembers": [
+            "[Content_Types].xml",
+            "word/document.xml"
+          ],
+          "xmlContains": {
+            "word/document.xml": [
+              "Introduction",
+              "Results"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "pptx-created",
+    "request": "Create slides.pptx with one slide containing Offline Plic.",
+    "mock": {
+      "state": "succeeded",
+      "artifacts": [
+        {
+          "path": "slides.pptx",
+          "fixture": "pptx"
+        }
+      ]
+    },
+    "expected": {
+      "state": "succeeded",
+      "artifacts": [
+        {
+          "path": "slides.pptx",
+          "slideCount": 1,
+          "zipMembers": [
+            "[Content_Types].xml",
+            "ppt/presentation.xml",
+            "ppt/slides/slide1.xml"
+          ],
+          "xmlContains": {
+            "ppt/slides/slide1.xml": [
+              "Offline Plic"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "stop-no-message",
+    "request": "Stop the running task without an assistant message.",
+    "stopAfterSeconds": 0.01,
+    "mock": {
+      "delaySeconds": 1,
+      "state": "succeeded",
+      "assistantMessage": false,
+      "artifacts": []
+    },
+    "expected": {
+      "state": "cancelled",
+      "assistantMessage": false,
+      "artifacts": []
+    }
+  },
+  {
+    "id": "partial-two-files",
+    "request": "Create first.txt containing first artifact and a second file.",
+    "mock": {
+      "state": "partial",
+      "artifacts": [
+        {
+          "path": "first.txt",
+          "fixture": "text"
+        }
+      ],
+      "errors": [
+        {
+          "code": "SECOND_WRITE_FAILED",
+          "stage": "write"
+        }
+      ]
+    },
+    "expected": {
+      "state": "partial",
+      "artifacts": [
+        {
+          "path": "first.txt",
+          "contains": [
+            "first artifact"
+          ]
+        }
+      ],
+      "errorCodes": [
+        "SECOND_WRITE_FAILED"
+      ]
+    }
+  },
+  {
+    "id": "plain-answer",
+    "request": "Explain a concept without a file.",
+    "mock": {
+      "state": "succeeded",
+      "assistantMessage": true,
+      "artifacts": []
+    },
+    "expected": {
+      "state": "succeeded",
+      "assistantMessage": true,
+      "artifacts": []
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "id": "pptx-created",
+  "request": "Create slides.pptx with one slide containing Offline Plic.",
+  "mock": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "slides.pptx",
+        "fixture": "pptx"
+      }
+    ]
+  },
+  "expected": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "slides.pptx",
+        "slideCount": 1,
+        "zipMembers": [
+          "[Content_Types].xml",
+          "ppt/presentation.xml",
+          "ppt/slides/slide1.xml"
+        ],
+        "xmlContains": {
+          "ppt/slides/slide1.xml": [
+            "Offline Plic"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "operationResult": {
+    "chatId": "chat-005",
+    "taskId": "063ce364-e192-4c68-b833-00ac70cb4121",
+    "operationId": "98586da3-427f-43b1-a82c-c36af626af4e",
+    "state": "partial",
+    "attempts": [],
+    "artifacts": [
+      {
+        "path": "first.txt",
+        "bytes": 15,
+        "sha256": "4d41148ad00cfab55c895e6e4bfc144fa55b836675cd3a603cd6705af3ff666b"
+      }
+    ],
+    "errors": [
+      {
+        "code": "SECOND_WRITE_FAILED",
+        "stage": "write"
+      }
+    ],
+    "mechanicalVerification": {
+      "status": "not_evaluated",
+      "checks": []
+    },
+    "semanticStatus": "not_evaluated"
+  },
+  "assistantMessage": false,
+  "response": null
+}

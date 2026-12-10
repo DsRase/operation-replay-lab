@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3.12",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 1,
+  "stdout": "evidence/final/logs/01-new.stdout.log",
+  "stderr": "evidence/final/logs/01-new.stderr.log"
+}

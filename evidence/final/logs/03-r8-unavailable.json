@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3.12",
+    "run_replay.py",
+    "--cases",
+    "replay/cases.json",
+    "--adapter",
+    "r8",
+    "--output",
+    "evidence/final/r8-unavailable"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/03-r8-unavailable.stdout.log",
+  "stderr": "evidence/final/logs/03-r8-unavailable.stderr.log"
+}

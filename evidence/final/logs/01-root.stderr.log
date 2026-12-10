@@ -1,0 +1,82 @@
+test_bool_bytes_are_not_proof (contract.test_merge.TestMerge.test_bool_bytes_are_not_proof) ... ok
+test_cancel_is_final (contract.test_merge.TestMerge.test_cancel_is_final) ... ok
+test_conflicting_duplicate_attempt_is_diagnosed (contract.test_merge.TestMerge.test_conflicting_duplicate_attempt_is_diagnosed) ... ok
+test_contradictory_events_of_one_attempt_are_diagnosed (contract.test_merge.TestMerge.test_contradictory_events_of_one_attempt_are_diagnosed) ... ok
+test_empty_checks_and_bad_sha_are_not_proof (contract.test_merge.TestMerge.test_empty_checks_and_bad_sha_are_not_proof) ... ok
+test_exact_duplicate_is_ignored (contract.test_merge.TestMerge.test_exact_duplicate_is_ignored) ... ok
+test_fail_then_proven_success_keeps_the_error (contract.test_merge.TestMerge.test_fail_then_proven_success_keeps_the_error) ... ok
+test_foreign_operation_is_ignored (contract.test_merge.TestMerge.test_foreign_operation_is_ignored) ... ok
+test_late_failure_keeps_proven_artifact (contract.test_merge.TestMerge.test_late_failure_keeps_proven_artifact) ... ok
+test_lifecycle_reverse_arrival_order_uses_sequence (contract.test_merge.TestMerge.test_lifecycle_reverse_arrival_order_uses_sequence) ... ok
+test_list_target_path_does_not_raise (contract.test_merge.TestMerge.test_list_target_path_does_not_raise) ... ok
+test_malformed_event_does_not_raise (contract.test_merge.TestMerge.test_malformed_event_does_not_raise) ... ok
+test_one_proven_and_one_failed_is_partial (contract.test_merge.TestMerge.test_one_proven_and_one_failed_is_partial) ... ok
+test_proof_must_match_attempt_and_generation (contract.test_merge.TestMerge.test_proof_must_match_attempt_and_generation) ... ok
+test_proof_path_must_match_target (contract.test_merge.TestMerge.test_proof_path_must_match_target) ... ok
+test_running_then_cancelled_updates_the_attempt (contract.test_merge.TestMerge.test_running_then_cancelled_updates_the_attempt) ... ok
+test_running_then_succeeded_updates_the_attempt (contract.test_merge.TestMerge.test_running_then_succeeded_updates_the_attempt) ... ok
+test_serialized_result_does_not_depend_on_attempt_order (contract.test_merge.TestMerge.test_serialized_result_does_not_depend_on_attempt_order) ... ok
+test_stop_is_cancelled (contract.test_merge.TestMerge.test_stop_is_cancelled) ... ok
+test_success_claim_without_proof_is_failed (contract.test_merge.TestMerge.test_success_claim_without_proof_is_failed) ... ok
+test_tool_rename_and_order_do_not_change_outcome (contract.test_merge.TestMerge.test_tool_rename_and_order_do_not_change_outcome) ... ok
+test_unknown_state_is_rejected (contract.test_merge.TestMerge.test_unknown_state_is_rejected) ... ok
+test_csv_json_and_txt_use_requested_fields (contract.test_verifier.VerifierTest.test_csv_json_and_txt_use_requested_fields) ... ok
+test_fail_then_success_partial_and_cancel_permutations (contract.test_verifier.VerifierTest.test_fail_then_success_partial_and_cancel_permutations) ... ok
+test_file_gone_between_stat_and_read_is_not_success (contract.test_verifier.VerifierTest.test_file_gone_between_stat_and_read_is_not_success) ... ok
+test_file_symlink_stand (contract.test_verifier.VerifierTest.test_file_symlink_stand) ... ok
+test_missing_content_and_empty_file_are_not_success (contract.test_verifier.VerifierTest.test_missing_content_and_empty_file_are_not_success) ... ok
+test_outside_workspace_is_rejected (contract.test_verifier.VerifierTest.test_outside_workspace_is_rejected) ... ok
+test_path_spellings_of_one_file_are_one_object (contract.test_verifier.VerifierTest.test_path_spellings_of_one_file_are_one_object) ... ok
+test_reparse_point_is_rejected (contract.test_verifier.VerifierTest.test_reparse_point_is_rejected) ... skipped 'not_evaluated: reparse point stand unavailable'
+test_running_does_not_claim_existing_file (contract.test_verifier.VerifierTest.test_running_does_not_claim_existing_file) ... ok
+test_same_files_do_not_depend_on_order_or_tool_name (contract.test_verifier.VerifierTest.test_same_files_do_not_depend_on_order_or_tool_name) ... ok
+test_symlink_swap_between_stat_and_read_is_rejected (contract.test_verifier.VerifierTest.test_symlink_swap_between_stat_and_read_is_rejected) ... ok
+test_unknown_adapter_cannot_write (contract.test_verifier.VerifierTest.test_unknown_adapter_cannot_write) ... ok
+test_foreign_task_event_is_not_accepted (test_operation_result.ResultTest.test_foreign_task_event_is_not_accepted) ... ok
+test_later_success_is_not_hidden_by_earlier_failure (test_operation_result.ResultTest.test_later_success_is_not_hidden_by_earlier_failure) ... ok
+test_replay_does_not_claim_semantic_pass (test_operation_result.ResultTest.test_replay_does_not_claim_semantic_pass) ... ok
+test_six_declarative_cases_have_mechanical_evidence (test_operation_result.ResultTest.test_six_declarative_cases_have_mechanical_evidence) ... ok
+test_inputs_require_core_payload_and_keep_all_recursive_bytes (tests.test_build_handoff.HandoffInputTests.test_inputs_require_core_payload_and_keep_all_recursive_bytes) ... ok
+test_tree_keeps_root_siblings_nested_files_and_ignores_cache (tests.test_build_handoff.HandoffInputTests.test_tree_keeps_root_siblings_nested_files_and_ignores_cache) ... ok
+test_tree_rejects_unexpected_file_in_nonlast_directory (tests.test_build_handoff.HandoffInputTests.test_tree_rejects_unexpected_file_in_nonlast_directory) ... ok
+test_adapter_exception_and_no_file_not_hidden_by_good_answer (tests.test_replay_lifecycle.HarnessTests.test_adapter_exception_and_no_file_not_hidden_by_good_answer) ... ok
+test_cancellation_cleanup_precedes_evidence_and_no_late_write (tests.test_replay_lifecycle.HarnessTests.test_cancellation_cleanup_precedes_evidence_and_no_late_write) ... ok
+test_chats_overlap_stop_is_scoped_foreign_event_is_retained_and_rejected (tests.test_replay_lifecycle.HarnessTests.test_chats_overlap_stop_is_scoped_foreign_event_is_retained_and_rejected) ... ok
+test_explicit_user_stop_requires_all_ids_and_leaves_other_chat_running (tests.test_replay_lifecycle.HarnessTests.test_explicit_user_stop_requires_all_ids_and_leaves_other_chat_running) ... ok
+test_failed_tool_result_still_retries_with_a_new_seed (tests.test_replay_lifecycle.HarnessTests.test_failed_tool_result_still_retries_with_a_new_seed) ... ok
+test_hidden_content_checks_do_not_use_mock_as_expected (tests.test_replay_lifecycle.HarnessTests.test_hidden_content_checks_do_not_use_mock_as_expected) ... ok
+test_json_producer_v1_accepted_foreign_or_invalid_result_rejected (tests.test_replay_lifecycle.HarnessTests.test_json_producer_v1_accepted_foreign_or_invalid_result_rejected) ... ok
+test_maria_malformed_attempt_is_retained_when_verifier_rejects_it (tests.test_replay_lifecycle.HarnessTests.test_maria_malformed_attempt_is_retained_when_verifier_rejects_it) ... ok
+test_maria_recovered_write_retains_history_without_retry (tests.test_replay_lifecycle.HarnessTests.test_maria_recovered_write_retains_history_without_retry) ... ok
+test_maria_verifier_failure_preserves_full_payload_before_verification (tests.test_replay_lifecycle.HarnessTests.test_maria_verifier_failure_preserves_full_payload_before_verification) ... ok
+test_office_corrupted_missing_empty_and_required_blocks (tests.test_replay_lifecycle.HarnessTests.test_office_corrupted_missing_empty_and_required_blocks) ... ok
+test_optional_maria_bridge_does_not_replace_exact_csv_expectation (tests.test_replay_lifecycle.HarnessTests.test_optional_maria_bridge_does_not_replace_exact_csv_expectation) ... ok
+test_reevaluation_preserves_raw_bundle_and_detects_tampering (tests.test_replay_lifecycle.HarnessTests.test_reevaluation_preserves_raw_bundle_and_detects_tampering) ... ok
+test_retry_explicit_seed_preserves_failed_attempt (tests.test_replay_lifecycle.HarnessTests.test_retry_explicit_seed_preserves_failed_attempt) ... FAIL
+test_terminal_results_with_historical_errors_are_not_retried (tests.test_replay_lifecycle.HarnessTests.test_terminal_results_with_historical_errors_are_not_retried) ... ok
+test_timeout_stop_and_tool_error_are_distinct (tests.test_replay_lifecycle.HarnessTests.test_timeout_stop_and_tool_error_are_distinct) ... ok
+test_unavailable_plain_answer_and_escaped_report (tests.test_replay_lifecycle.HarnessTests.test_unavailable_plain_answer_and_escaped_report) ... ok
+
+======================================================================
+FAIL: test_retry_explicit_seed_preserves_failed_attempt (tests.test_replay_lifecycle.HarnessTests.test_retry_explicit_seed_preserves_failed_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tracebacker/Projects/com/vdro/operation-replay-lab/tests/test_replay_lifecycle.py", line 130, in test_retry_explicit_seed_preserves_failed_attempt
+    self.assertEqual([r["signal"] for r in results], ["fail", "pass"])
+AssertionError: Lists differ: ['fail', 'fail'] != ['fail', 'pass']
+
+First differing element 1:
+'fail'
+'pass'
+
+- ['fail', 'fail']
+?           ^ ^^
+
++ ['fail', 'pass']
+?           ^ ^^
+
+
+----------------------------------------------------------------------
+Ran 58 tests in 0.233s
+
+FAILED (failures=1, skipped=1)

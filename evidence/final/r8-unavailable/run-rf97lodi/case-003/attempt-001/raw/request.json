@@ -1,0 +1,20 @@
+{
+  "request": "Create slides.pptx with one slide containing Offline Plic.",
+  "model": {
+    "seed": 0
+  },
+  "identity": {
+    "chatId": "chat-003",
+    "taskId": "10c6394d-7585-4cd6-971b-dee3717d9d9b",
+    "operationId": "6ab1ca58-3a62-4183-a4f1-0312a29ded80"
+  },
+  "mock": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "slides.pptx",
+        "fixture": "pptx"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "plain-answer",
+    "attempt": 1,
+    "rawPath": "case-006/attempt-001/raw",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated",
+    "chatId": "chat-006",
+    "taskId": "5ea22c12-ecfd-4418-80da-bdca98163dc4",
+    "operationId": "73866d6b-17e3-4c5f-b53a-42fdd7eced7f",
+    "outcome": "succeeded",
+    "seed": 0,
+    "adapter": "local-mock"
+  }
+]

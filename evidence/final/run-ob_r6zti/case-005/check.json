@@ -1,0 +1,17 @@
+[
+  {
+    "id": "partial-two-files",
+    "attempt": 1,
+    "rawPath": "case-005/attempt-001/raw",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated",
+    "chatId": "chat-005",
+    "taskId": "063ce364-e192-4c68-b833-00ac70cb4121",
+    "operationId": "98586da3-427f-43b1-a82c-c36af626af4e",
+    "outcome": "partial",
+    "seed": 0,
+    "adapter": "local-mock"
+  }
+]

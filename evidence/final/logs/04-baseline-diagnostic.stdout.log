@@ -1,0 +1,18 @@
+{"file": "evidence/baseline/environment.txt", "reference_sha256": "ffdf8e4286a56259c5b54fdf86bb3c688d519f2505a230a2a990f0a31a271a27", "actual_sha256": "160fd75044869739b5d16c7b55e1a7fa1657cead6bb0e56f07a91dea1753e3e2", "same": false}
+--- 32a4244:evidence/baseline/environment.txt
++++ working:evidence/baseline/environment.txt
+@@ -74,3 +74,9 @@
+ git version 2.55.0
+ v22.22.2
+ d807859398e687da2c39b9c9dfa3e3d0bca89dead2acbfff6e2d388dc690edf3  ../operation-replay-lab.zip
++
++--- GPU: collected after baseline ---
++Команда: lspci | rg -i 'vga|3d|display'
++
++02:00.0 VGA compatible controller: NVIDIA Corporation GB206 [GeForce RTX 5060] (rev a1)
++80:14.5 Non-VGA unclassified device: Intel Corporation Device 7f2f (rev 10)
+
+{"file": "evidence/baseline/unittest.log", "reference_sha256": "9bd880077619103ff51c7bd422b5477f99f54ad98cc5ef1e6e7666ce9e4855ed", "actual_sha256": "9bd880077619103ff51c7bd422b5477f99f54ad98cc5ef1e6e7666ce9e4855ed", "same": true}
+
+{"file": "evidence/baseline/unittest-exit.txt", "reference_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa", "actual_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa", "same": true}
+

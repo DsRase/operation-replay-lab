@@ -1,0 +1,20 @@
+{
+  "request": "Create report.docx with the sections Introduction and Results.",
+  "model": {
+    "seed": 0
+  },
+  "identity": {
+    "chatId": "chat-002",
+    "taskId": "f3c125c9-6886-4591-8600-9984ae7ed5eb",
+    "operationId": "15fecf9c-fcd0-4291-a42e-dbd8c04d7af6"
+  },
+  "mock": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "report.docx",
+        "fixture": "docx"
+      }
+    ]
+  }
+}

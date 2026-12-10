@@ -1,0 +1,16 @@
+{
+  "completed": false,
+  "privacy_confirmed": false,
+  "reviewer": "Заполнить после отдельной финальной проверки",
+  "reviewed_files": {},
+  "statuses": {
+    "portable_tests": "not_evaluated",
+    "mock_run": "not_evaluated",
+    "corruption": "not_evaluated",
+    "clean_unpack": "not_evaluated",
+    "r8": "not_evaluated",
+    "office_render": "not_evaluated",
+    "semantic": "not_evaluated"
+  },
+  "checks": []
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "command": [
+      "python3.12",
+      "-m",
+      "unittest",
+      "discover",
+      "-v"
+    ],
+    "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+    "exit_code": 1,
+    "stdout": "evidence/final/logs/01-root.stdout.log",
+    "stderr": "evidence/final/logs/01-root.stderr.log"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "replay",
+      "-v"
+    ],
+    "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+    "exit_code": 0,
+    "stdout": "evidence/final/logs/01-runner.stdout.log",
+    "stderr": "evidence/final/logs/01-runner.stderr.log"
+  },
+  {
+    "command": [
+      "python3.12",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+    "exit_code": 1,
+    "stdout": "evidence/final/logs/01-new.stdout.log",
+    "stderr": "evidence/final/logs/01-new.stderr.log"
+  }
+]

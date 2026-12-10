@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3.12",
+    "-c",
+    "import sys,platform,os; print(sys.version); print(platform.platform(), platform.machine()); print(\"cpu_count\",os.cpu_count())"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/preflight.stdout.log",
+  "stderr": "evidence/final/logs/preflight.stderr.log"
+}

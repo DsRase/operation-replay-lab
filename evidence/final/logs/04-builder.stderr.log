@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/tracebacker/Projects/com/vdro/operation-replay-lab/tools/build_handoff.py", line 279, in <module>
+    main()
+  File "/home/tracebacker/Projects/com/vdro/operation-replay-lab/tools/build_handoff.py", line 182, in main
+    raise ValueError(f"Baseline отличается от сохранённого пользователем: {name}")
+ValueError: Baseline отличается от сохранённого пользователем: evidence/baseline/environment.txt

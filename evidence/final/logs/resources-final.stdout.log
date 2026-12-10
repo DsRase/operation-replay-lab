@@ -1,0 +1,417 @@
+    PID    PPID STAT COMMAND         COMMAND
+      1       0 Ss   systemd         /usr/lib/systemd/systemd --switched-root --system --deserialize=61 rhgb
+      2       0 S    kthreadd        [kthreadd]
+      3       2 S    pool_workqueue_ [pool_workqueue_release]
+      4       2 I<   kworker/R-rcu_g [kworker/R-rcu_gp]
+      5       2 I<   kworker/R-sync_ [kworker/R-sync_wq]
+      6       2 I<   kworker/R-kvfre [kworker/R-kvfree_rcu_reclaim]
+      7       2 I<   kworker/R-slub_ [kworker/R-slub_flushwq]
+      8       2 I<   kworker/R-netns [kworker/R-netns]
+     10       2 I<   kworker/0:0H-ev [kworker/0:0H-events_highpri]
+     11       2 I    kworker/0:1-eve [kworker/0:1-events]
+     13       2 I<   kworker/R-mm_pe [kworker/R-mm_percpu_wq]
+     15       2 S    ksoftirqd/0     [ksoftirqd/0]
+     16       2 I    rcu_preempt     [rcu_preempt]
+     17       2 S    rcu_exp_par_gp_ [rcu_exp_par_gp_kthread_worker/0]
+     18       2 S    rcu_exp_gp_kthr [rcu_exp_gp_kthread_worker]
+     19       2 S    migration/0     [migration/0]
+     20       2 S    idle_inject/0   [idle_inject/0]
+     21       2 S    cpuhp/0         [cpuhp/0]
+     22       2 S    cpuhp/1         [cpuhp/1]
+     23       2 S    idle_inject/1   [idle_inject/1]
+     24       2 S    migration/1     [migration/1]
+     25       2 S    ksoftirqd/1     [ksoftirqd/1]
+     27       2 I<   kworker/1:0H-ev [kworker/1:0H-events_highpri]
+     28       2 S    cpuhp/2         [cpuhp/2]
+     29       2 S    idle_inject/2   [idle_inject/2]
+     30       2 S    migration/2     [migration/2]
+     31       2 S    ksoftirqd/2     [ksoftirqd/2]
+     33       2 I<   kworker/2:0H-ev [kworker/2:0H-events_highpri]
+     34       2 S    cpuhp/3         [cpuhp/3]
+     35       2 S    idle_inject/3   [idle_inject/3]
+     36       2 S    migration/3     [migration/3]
+     37       2 S    ksoftirqd/3     [ksoftirqd/3]
+     39       2 I<   kworker/3:0H-ev [kworker/3:0H-events_highpri]
+     40       2 S    cpuhp/4         [cpuhp/4]
+     41       2 S    idle_inject/4   [idle_inject/4]
+     42       2 S    migration/4     [migration/4]
+     43       2 S    ksoftirqd/4     [ksoftirqd/4]
+     44       2 I    kworker/4:0-eve [kworker/4:0-events]
+     45       2 I<   kworker/4:0H-ev [kworker/4:0H-events_highpri]
+     46       2 S    cpuhp/5         [cpuhp/5]
+     47       2 S    idle_inject/5   [idle_inject/5]
+     48       2 S    migration/5     [migration/5]
+     49       2 S    ksoftirqd/5     [ksoftirqd/5]
+     51       2 I<   kworker/5:0H-ev [kworker/5:0H-events_highpri]
+     52       2 S    cpuhp/6         [cpuhp/6]
+     53       2 S    idle_inject/6   [idle_inject/6]
+     54       2 S    migration/6     [migration/6]
+     55       2 S    ksoftirqd/6     [ksoftirqd/6]
+     57       2 I<   kworker/6:0H-ev [kworker/6:0H-events_highpri]
+     58       2 S    cpuhp/7         [cpuhp/7]
+     59       2 S    idle_inject/7   [idle_inject/7]
+     60       2 S    migration/7     [migration/7]
+     61       2 S    ksoftirqd/7     [ksoftirqd/7]
+     63       2 I<   kworker/7:0H-ev [kworker/7:0H-events_highpri]
+     64       2 S    cpuhp/8         [cpuhp/8]
+     65       2 S    idle_inject/8   [idle_inject/8]
+     66       2 S    migration/8     [migration/8]
+     67       2 S    ksoftirqd/8     [ksoftirqd/8]
+     69       2 I<   kworker/8:0H-ev [kworker/8:0H-events_highpri]
+     70       2 S    cpuhp/9         [cpuhp/9]
+     71       2 S    idle_inject/9   [idle_inject/9]
+     72       2 S    migration/9     [migration/9]
+     73       2 S    ksoftirqd/9     [ksoftirqd/9]
+     75       2 I<   kworker/9:0H-ev [kworker/9:0H-events_highpri]
+     76       2 S    kdevtmpfs       [kdevtmpfs]
+     77       2 I<   kworker/R-inet_ [kworker/R-inet_frag_wq]
+     78       2 I    rcu_tasks_kthre [rcu_tasks_kthread]
+     79       2 I    rcu_tasks_rude_ [rcu_tasks_rude_kthread]
+     80       2 I    rcu_tasks_trace [rcu_tasks_trace_kthread]
+     81       2 S    kauditd         [kauditd]
+     82       2 S    oom_reaper      [oom_reaper]
+     83       2 I<   kworker/R-write [kworker/R-writeback]
+     85       2 S    kcompactd0      [kcompactd0]
+     86       2 SN   ksmd            [ksmd]
+     87       2 SN   khugepaged      [khugepaged]
+     88       2 I<   kworker/R-kbloc [kworker/R-kblockd]
+     89       2 I<   kworker/R-blkcg [kworker/R-blkcg_punt_bio]
+     90       2 I<   kworker/R-kinte [kworker/R-kintegrityd]
+     92       2 S    irq/9-acpi      [irq/9-acpi]
+     93       2 I<   kworker/R-tpm_d [kworker/R-tpm_dev_wq]
+     94       2 I<   kworker/R-ata_s [kworker/R-ata_sff]
+     95       2 I<   kworker/R-md_bi [kworker/R-md_bitmap]
+     96       2 I<   kworker/R-md    [kworker/R-md]
+     97       2 I<   kworker/R-edac- [kworker/R-edac-poller]
+     98       2 I<   kworker/R-devfr [kworker/R-devfreq_wq]
+     99       2 S    watchdogd       [watchdogd]
+    101       2 I<   kworker/R-quota [kworker/R-quota_events_unbound]
+    103       2 I<   kworker/9:1H-kb [kworker/9:1H-kblockd]
+    104       2 S    kswapd0         [kswapd0]
+    105       2 I<   kworker/R-crypt [kworker/R-cryptd]
+    108       2 I<   kworker/R-kthro [kworker/R-kthrotld]
+    109       2 S    irq/120-aerdrv  [irq/120-aerdrv]
+    110       2 S    irq/121-aerdrv  [irq/121-aerdrv]
+    111       2 S    irq/122-aerdrv  [irq/122-aerdrv]
+    112       2 S    irq/123-aerdrv  [irq/123-aerdrv]
+    113       2 S    irq/124-aerdrv  [irq/124-aerdrv]
+    114       2 S    irq/125-aerdrv  [irq/125-aerdrv]
+    115       2 I    kworker/1:1-eve [kworker/1:1-events]
+    116       2 I<   kworker/R-acpi_ [kworker/R-acpi_thermal_pm]
+    117       2 S    hwrng           [hwrng]
+    122       2 S    scsi_eh_0       [scsi_eh_0]
+    123       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_0]
+    124       2 S    scsi_eh_1       [scsi_eh_1]
+    125       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_1]
+    126       2 S    scsi_eh_2       [scsi_eh_2]
+    127       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_2]
+    128       2 S    scsi_eh_3       [scsi_eh_3]
+    129       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_3]
+    130       2 S    scsi_eh_4       [scsi_eh_4]
+    131       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_4]
+    132       2 S    scsi_eh_5       [scsi_eh_5]
+    133       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_5]
+    134       2 S    scsi_eh_6       [scsi_eh_6]
+    135       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_6]
+    136       2 S    scsi_eh_7       [scsi_eh_7]
+    137       2 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_7]
+    142       2 I<   kworker/R-hfi-u [kworker/R-hfi-updates]
+    143       2 I<   kworker/R-dm_bu [kworker/R-dm_bufio_cache]
+    144       2 I<   kworker/R-mld   [kworker/R-mld]
+    145       2 I<   kworker/R-ipv6_ [kworker/R-ipv6_addrconf]
+    146       2 I<   kworker/1:1H-kb [kworker/1:1H-kblockd]
+    147       2 I<   kworker/R-kstrp [kworker/R-kstrp]
+    161       2 I<   kworker/u41:0-h [kworker/u41:0-hci1]
+    230       2 I<   kworker/2:1H-kb [kworker/2:1H-kblockd]
+    233       2 I<   kworker/5:1H-kb [kworker/5:1H-kblockd]
+    234       2 I<   kworker/8:1H-kb [kworker/8:1H-kblockd]
+    237       2 I<   kworker/7:1H-kb [kworker/7:1H-kblockd]
+    275       2 I<   kworker/6:1H-kb [kworker/6:1H-kblockd]
+    283       2 I<   kworker/3:1H-kb [kworker/3:1H-kblockd]
+    289       2 I<   kworker/4:1H-kb [kworker/4:1H-kblockd]
+    297       2 I<   kworker/0:1H-kb [kworker/0:1H-kblockd]
+    443       2 I<   kworker/R-nvme- [kworker/R-nvme-wq]
+    444       2 I<   kworker/R-nvme- [kworker/R-nvme-reset-wq]
+    445       2 I<   kworker/R-nvme- [kworker/R-nvme-delete-wq]
+    446       2 I<   kworker/R-nvme- [kworker/R-nvme-auth-wq]
+    464       2 I<   kworker/R-btrfs [kworker/R-btrfs-worker]
+    465       2 I<   kworker/R-btrfs [kworker/R-btrfs-delalloc]
+    466       2 I<   kworker/R-btrfs [kworker/R-btrfs-flush_delalloc]
+    467       2 I<   kworker/R-btrfs [kworker/R-btrfs-cache]
+    468       2 I<   kworker/R-btrfs [kworker/R-btrfs-fixup]
+    469       2 I<   kworker/R-btrfs [kworker/R-btrfs-endio]
+    470       2 I<   kworker/R-btrfs [kworker/R-btrfs-endio-meta]
+    471       2 I<   kworker/R-btrfs [kworker/R-btrfs-rmw]
+    472       2 I<   kworker/R-btrfs [kworker/R-btrfs-endio-write]
+    473       2 I<   kworker/R-btrfs [kworker/R-btrfs-freespace-write]
+    474       2 I<   kworker/R-btrfs [kworker/R-btrfs-delayed-meta]
+    475       2 I<   kworker/R-btrfs [kworker/R-btrfs-qgroup-rescan]
+    476       2 S    btrfs-cleaner   [btrfs-cleaner]
+    477       2 S    btrfs-transacti [btrfs-transaction]
+    571       2 S    psimon          [psimon]
+    582       1 Ss   systemd-journal /usr/lib/systemd/systemd-journald
+    614       1 Ss   systemd-userdbd /usr/lib/systemd/systemd-userdbd
+    625       1 Ss   systemd-udevd   /usr/lib/systemd/systemd-udevd
+    626       2 I    kworker/6:2-eve [kworker/6:2-events]
+    633       2 S    psimon          [psimon]
+    714       2 I<   kworker/u41:1-h [kworker/u41:1-hci0]
+    719       2 S    irq/155-mei_me  [irq/155-mei_me]
+    735       2 I<   kworker/R-cfg80 [kworker/R-cfg80211]
+    739       2 S    irq/16-processo [irq/16-processor_thermal_device_pci]
+    751       2 I<   kworker/R-led_w [kworker/R-led_workqueue]
+    787       2 S    nv_queue        [nv_queue]
+    788       2 S    nv_queue        [nv_queue]
+    789       2 S    nv_open_q       [nv_open_q]
+    794       2 S    nvidia-modeset/ [nvidia-modeset/kthread_q]
+    795       2 S    nvidia-modeset/ [nvidia-modeset/deferred_close_kthread_q]
+    796       2 S    irq/158-nvidia  [irq/158-nvidia]
+    797       2 S    irq/159-nvidia  [irq/159-nvidia]
+    798       2 S    irq/160-nvidia  [irq/160-nvidia]
+    799       2 S    irq/161-nvidia  [irq/161-nvidia]
+    800       2 S    irq/162-nvidia  [irq/162-nvidia]
+    801       2 S    irq/163-nvidia  [irq/163-nvidia]
+    802       2 S    irq/164-nvidia  [irq/164-nvidia]
+    803       2 S    irq/165-nvidia  [irq/165-nvidia]
+    804       2 S    nvidia          [nvidia]
+    805       2 S    nv_queue        [nv_queue]
+    921       2 S    irq/166-rtw89_p [irq/166-rtw89_pci]
+    953       2 S    jbd2/nvme0n1p6- [jbd2/nvme0n1p6-8]
+    954       2 I<   kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+   1074       1 Ss   systemd-oomd    /usr/lib/systemd/systemd-oomd
+   1075       1 Ss   systemd-resolve /usr/lib/systemd/systemd-resolved
+   1078       1 S<sl auditd          /usr/bin/auditd
+   1105       1 Ss   dbus-broker-lau /usr/bin/dbus-broker-launch --scope system --audit
+   1106    1105 S    dbus-broker     dbus-broker --log 10 --controller 9 --machine-id 945a54f4263943f9ae0c9989de5f8eb9 --max-bytes 536870912 --max-fds 4096 --max-matches 131072 --audit
+   1110       1 Ss   avahi-daemon    avahi-daemon: running [komp.local]
+   1111       1 Ss   bluetoothd      /usr/libexec/bluetooth/bluetoothd
+   1118       1 Ssl  irqbalance      /usr/sbin/irqbalance
+   1120       1 Ss   chronyd         /usr/sbin/chronyd -n -F 2
+   1122       1 SLsl low-memory-moni /usr/libexec/low-memory-monitor
+   1123       1 Ss   mcelog          /usr/sbin/mcelog --daemon --foreground
+   1126       1 Ssl  polkitd         /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+   1127       1 SNsl rtkit-daemon    /usr/libexec/rtkit-daemon
+   1129       1 Ss   smartd          /usr/bin/smartd -n -q never --capabilities=mail
+   1131       1 Ssl  switcheroo-cont /usr/libexec/switcheroo-control
+   1132       1 Ss   systemd-machine /usr/lib/systemd/systemd-machined
+   1135       1 Ssl  udisksd         /usr/libexec/udisks2/udisksd
+   1140       1 Ssl  upowerd         /usr/libexec/upowerd
+   1158       1 Ssl  accounts-daemon /usr/libexec/accounts-daemon
+   1168       1 Ss   systemd-logind  /usr/lib/systemd/systemd-logind
+   1175    1110 S    avahi-daemon    avahi-daemon: chroot helper
+   1221       2 S    psimon          [psimon]
+   1228       1 SNs  alsactl         /usr/sbin/alsactl -s -n 19 -c -E ALSA_CONFIG_PATH=/etc/alsa/alsactl.conf --initfile=/lib/alsa/init/00main rdaemon
+   1236       1 Ssl  abrtd           /usr/sbin/abrtd -d -s
+   1244       2 I    kworker/5:2-eve [kworker/5:2-events]
+   1305       1 Ssl  ModemManager    /usr/bin/ModemManager
+   1306       1 Ssl  firewalld       /usr/bin/python3 -sP /usr/bin/firewalld --nofork --nopid
+   1321       1 Ss   abrt-dump-journ /usr/bin/abrt-dump-journal-core -D -T -f -e
+   1322       1 Ss   abrt-dump-journ /usr/bin/abrt-dump-journal-oops -fxtD
+   1323       1 Ss   abrt-dump-journ /usr/bin/abrt-dump-journal-xorg -fxtD
+   1413       1 Ssl  NetworkManager  /usr/bin/NetworkManager --no-daemon
+   1431       2 I<   kworker/R-rpcio [kworker/R-rpciod]
+   1432       2 I<   kworker/R-xprti [kworker/R-xprtiod]
+   1435       1 Ss   AmneziaVPN-serv /bin/sh /opt/AmneziaVPN/service/AmneziaVPN-service.sh
+   1447       1 Ss   cupsd           /usr/bin/cupsd -l
+   1448       1 Ssl  gssproxy        /usr/bin/gssproxy -i
+   1449       1 Ssl  happd           /opt/happ/bin/happd
+   1451       1 Ssl  tuned           /usr/bin/python3 -Es /usr/sbin/tuned -l -P
+   1459    1435 Sl   AmneziaVPN-serv /opt/AmneziaVPN/service/bin/AmneziaVPN-service
+   1469       1 Ssl  containerd      /usr/bin/containerd
+   1830       1 Ssl  tuned-ppd       /usr/bin/python3 -Es /usr/sbin/tuned-ppd -l
+   1865       1 Ssl  dockerd         /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock --selinux-enabled --userland-proxy-path /usr/bin/docker-proxy --init-path /usr/bin/tini-static
+   1870       1 Ssl  rsyslogd        /usr/sbin/rsyslogd -n
+   1879       1 Ssl  zerotier-one    /usr/sbin/zerotier-one
+   1886       1 Ss   atd             /usr/sbin/atd -f
+   1888       1 Ss   crond           /usr/sbin/crond -n
+   2054       1 Ssl  sddm            /usr/bin/sddm
+   2106       1 Ssl  uresourced      /usr/libexec/uresourced
+   2794       2 S    UVM global queu [UVM global queue]
+   2795       2 S    UVM deferred re [UVM deferred release queue]
+   2796       2 S    UVM Tools Event [UVM Tools Event Queue]
+   3022    2054 S    sddm-helper     /usr/libexec/sddm-helper --socket /tmp/sddm-auth-fdc54be9-7be8-409a-986d-7f2d74a3693d --id 1 --start /usr/bin/start-hyprland --user tracebacker
+   3031       1 Ss   systemd         /usr/lib/systemd/systemd --user
+   3033    3031 S    (sd-pam)        (sd-pam)
+   3050    3031 Ssl  openrazer-daemo openrazer-daemon
+   3057    3022 Ssl+ start-hyprland  /usr/bin/start-hyprland
+   3125    3031 Ss   dbus-broker-lau /usr/bin/dbus-broker-launch --scope user
+   3132    3125 S    dbus-broker     dbus-broker --log 11 --controller 10 --machine-id 945a54f4263943f9ae0c9989de5f8eb9 --max-bytes 100000000000000 --max-fds 25000000000000 --max-matches 5000000000
+   3157    3057 Sl+  Hyprland        Hyprland --watchdog-fd 4
+   3177       2 S    nvidia-drm/time [nvidia-drm/timeline-2b]
+   3186    3031 Ssl  dconf-service   /usr/libexec/dconf-service
+   3193    3157 S+   swww-daemon     swww-daemon --format xrgb
+   3197    3157 Sl+  hyprpolkitagent /usr/libexec/hyprpolkitagent
+   3198    3157 Sl+  nm-applet       nm-applet --indicator
+   3201    3157 Sl+  swaync          swaync
+   3205    3157 Sl+  waybar          waybar
+   3206    3157 Sl+  qs              qs -c overview
+   3210    3157 Sl+  hypridle        hypridle
+   3222    3157 S+   wl-paste        wl-paste --type text --watch cliphist store
+   3223    3157 S+   wl-paste        wl-paste --type image --watch cliphist store
+   3224    3157 Sl+  blueman-applet  /usr/bin/python3 -sPE /usr/bin/blueman-applet
+   3225    3157 Sl+  qs              qs -c overview
+   3232       1 Ss   ssh-agent       ssh-agent -a /home/tracebacker/.ssh/agent.sock
+   3254    3031 Ssl  xdg-desktop-por /usr/libexec/xdg-desktop-portal
+   3258    3031 Ssl  gvfsd           /usr/libexec/gvfsd
+   3273    3031 Sl   gvfsd-fuse      /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f
+   3274    3031 Ssl  xdg-permission- /usr/libexec/xdg-permission-store
+   3288    3031 Ssl  xdg-document-po /usr/libexec/xdg-document-portal
+   3294    3288 Ss   fusermount3     fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   3302    3031 Ssl  xdg-desktop-por /usr/libexec/xdg-desktop-portal-gtk
+   3309    3157 S+   Xwayland        Xwayland :0 -rootless -core -listenfd 79 -listenfd 80 -displayfd 128 -wm 125
+   3355    3031 Ssl  at-spi-bus-laun /usr/libexec/at-spi-bus-launcher
+   3384    3355 S    dbus-broker-lau /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   3394    3384 S    dbus-broker     dbus-broker --log 10 --controller 9 --machine-id 945a54f4263943f9ae0c9989de5f8eb9 --max-bytes 100000000000000 --max-fds 6400000 --max-matches 5000000000
+   3404    3157 Sl+  kitty           kitty
+   3410    3031 Ssl  at-spi2-registr /usr/libexec/at-spi2-registryd --use-gnome-session
+   3411       2 S    nvidia-drm/time [nvidia-drm/timeline-2c]
+   3419    3031 S<sl pipewire        /usr/bin/pipewire
+   3422    3031 S<sl wireplumber     /usr/bin/wireplumber
+   3445    3031 Ssl  xdg-desktop-por /usr/libexec/xdg-desktop-portal-hyprland
+   3502       2 S    nvidia-drm/time [nvidia-drm/timeline-2e]
+   3546       1 Sl+  blueman-tray    /usr/bin/python3 -sPE /usr/bin/blueman-tray
+   3561       2 S    nvidia-drm/time [nvidia-drm/timeline-30]
+   3595    3404 Sl+  kitten          /usr/bin/kitten __atexit__
+   3603    3404 Ss+  zsh             /usr/bin/zsh
+   3613    3031 Ssl  gvfsd-metadata  /usr/libexec/gvfsd-metadata
+   3615    3031 Ss   obexd           /usr/libexec/bluetooth/obexd
+   3617    3031 SLsl pipewire-pulse  /usr/bin/pipewire-pulse
+   3655       2 S<   krfcommd        [krfcommd]
+   3939    3031 Ssl  sunshine        /usr/bin/sunshine
+   3947       2 S    vidmem lazy fre [vidmem lazy free]
+   3948       2 S    UVM GPU1 BH     [UVM GPU1 BH]
+   3949       2 S    UVM GPU1 KC     [UVM GPU1 KC]
+   3993       2 S    nvidia-drm/time [nvidia-drm/timeline-42]
+   4017    3157 S+   xdg-open        /usr/bin/sh /usr/bin/xdg-open https://
+   4110    4017 Sl+  firefox         /usr/lib64/firefox/firefox https://
+   4131       1 Sl   crashhelper     /usr/lib64/firefox/crashhelper 4110 9 /tmp/ 11 20260916071333
+   4208    4110 S+   forkserver      /usr/lib64/firefox/firefox -contentproc -ipcHandle 0 -signalPipe 1 -initialChannelId {5cd08d48-4da9-44a5-8cb6-94dbd32a0e5a} -parentPid 4110 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 1 forkserver
+   4224       2 S    nvidia-drm/time [nvidia-drm/timeline-44]
+   4226    4208 Sl+  Socket Process  /usr/lib64/firefox/firefox -contentproc -parentBuildID 20260916071333 -prefsHandle 0:38328 -prefMapHandle 1:298559 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {5ed9344c-afdf-4ea3-a739-7ebb8022c47b} -parentPid 4110 -crashHelperPid 4131 -crashHelper 5 -crashReporter 6 -appDir /usr/lib64/firefox/browser 2 socket
+   4234       1 Ssl  pcscd           /usr/bin/pcscd --foreground --auto-exit
+   4255    4208 Sl+  Privileged Cont /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:38445 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {b8a7b20d-1f43-41dd-995b-7ce182eecd7c} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 3 tab
+   4264    4208 Sl+  RDD Process     /usr/lib64/firefox/firefox -contentproc -parentBuildID 20260916071333 -prefsHandle 0:38445 -prefMapHandle 1:298559 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {7a0bc9bc-5462-4706-876b-ec48cb84b557} -parentPid 4110 -crashHelperPid 4131 -crashHelper 5 -crashReporter 6 -appDir /usr/lib64/firefox/browser 4 rdd
+   4354    4208 Sl+  WebExtensions   /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:38565 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {ae7d0715-a7d5-4ad3-822f-24b313890758} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 5 tab
+   4422    4208 Sl+  Utility Process /usr/lib64/firefox/firefox -contentproc -parentBuildID 20260916071333 -sandboxingKind 0 -prefsHandle 0:55788 -prefMapHandle 1:298559 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {ed6b8778-33f1-4acd-8565-d377613c5a87} -parentPid 4110 -crashHelperPid 4131 -crashHelper 5 -crashReporter 6 -appDir /usr/lib64/firefox/browser 6 utility
+   4511    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:50940 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {70d82a16-4ba5-4154-80ea-22c03676687e} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 7 tab
+   6229       2 S    nvidia-drm/time [nvidia-drm/timeline-55]
+  53425    3157 Sl+  kitty           kitty
+  53427       2 S    nvidia-drm/time [nvidia-drm/timeline-5c]
+  53432   53425 Sl+  kitten          /usr/bin/kitten __atexit__
+  53442   53425 Ss   zsh             /usr/bin/zsh
+  53575   53442 S+   sudo            sudo openvpn --config /home/tracebacker/work-GG/vgutnik.ovpn
+  53627       1 Ss   systemd         /usr/lib/systemd/systemd --user
+  53629   53627 S    (sd-pam)        (sd-pam)
+  53641       2 S    psimon          [psimon]
+  53646   53575 Ss   sudo            sudo openvpn --config /home/tracebacker/work-GG/vgutnik.ovpn
+  53647   53646 S+   openvpn         openvpn --config /home/tracebacker/work-GG/vgutnik.ovpn
+  53749       1 Sl+  Happ            /opt/happ/bin/Happ
+  53762       2 S    nvidia-drm/time [nvidia-drm/timeline-62]
+  53771       2 S    nvidia-drm/time [nvidia-drm/timeline-63]
+  53800       2 S    nvidia-drm/time [nvidia-drm/timeline-65]
+  55719       1 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop
+  55723   55719 S+   mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote --no-zygote-sandbox
+  55724   55719 S+   mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55730   55724 S+   mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55785   55723 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote --no-zygote-sandbox
+  55791   55719 Sl+  mattermost-desk /proc/self/exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --enable-crash-reporter=e36372db-e22c-42e9-ae80-24a2d08f57c7,no_channel --user-data-dir=/home/tracebacker/.config/Mattermost --standard-schemes=mattermost-desktop --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,11839969410681248894,12837663731581322650,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708989122997041
+  55806   55730 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55807   55730 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55808   55730 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55815   55730 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55829   55730 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55835   55730 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55842   55730 Sl+  mattermost-desk /home/tracebacker/Downloads/mattermost/mattermost-desktop --type=zygote
+  55866       2 S    nvidia-drm/time [nvidia-drm/timeline-6c]
+  70720    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51150 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {3833f5b3-953c-4ec3-9b50-1505cee08df2} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 28 tab
+  70819    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51150 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {5cdbd4e2-25ae-49f2-bf10-5b76c20bdc55} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 29 tab
+  71068       2 S    nvidia-drm/time [nvidia-drm/timeline-78]
+  71195    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51150 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {584b9b91-57ef-4ab8-8f26-a72b2efa1d73} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 30 tab
+ 102373    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51151 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {69a1caa5-519c-49af-9b53-33fbfe187d0c} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 31 tab
+ 102975    3157 Sl+  kitty           kitty
+ 102978       2 S    nvidia-drm/time [nvidia-drm/timeline-81]
+ 102979  102975 Sl+  kitten          /usr/bin/kitten __atexit__
+ 102981  102975 Ss   zsh             /usr/bin/zsh
+ 103254    3157 Sl+  kitty           kitty
+ 103258       2 S    nvidia-drm/time [nvidia-drm/timeline-8b]
+ 103273  103254 Sl+  kitten          /usr/bin/kitten __atexit__
+ 103282  103254 Ss+  zsh             /usr/bin/zsh
+ 103588    3157 Sl+  kitty           kitty
+ 103591       2 S    nvidia-drm/time [nvidia-drm/timeline-95]
+ 103597  103588 Sl+  kitten          /usr/bin/kitten __atexit__
+ 103606  103588 Ss+  zsh             /usr/bin/zsh
+ 103793    3157 Sl+  kitty           kitty
+ 103796       2 S    nvidia-drm/time [nvidia-drm/timeline-9f]
+ 103797  103793 Sl+  kitten          /usr/bin/kitten __atexit__
+ 103799  103793 Ss+  zsh             /usr/bin/zsh
+ 105952    3157 Sl+  kitty           kitty
+ 105955       2 S    nvidia-drm/time [nvidia-drm/timeline-a5]
+ 105956  105952 Sl+  kitten          /usr/bin/kitten __atexit__
+ 105963  105952 Ss   zsh             /usr/bin/zsh
+ 106197    3157 Sl+  kitty           kitty
+ 106200       2 S    nvidia-drm/time [nvidia-drm/timeline-af]
+ 106204  106197 Sl+  kitten          /usr/bin/kitten __atexit__
+ 106206  106197 Ss+  zsh             /usr/bin/zsh
+ 106608    3157 Sl+  kitty           kitty
+ 106612       2 S    nvidia-drm/time [nvidia-drm/timeline-b9]
+ 106620  106608 Sl+  kitten          /usr/bin/kitten __atexit__
+ 106627  106608 Ss+  zsh             /usr/bin/zsh
+ 106778    3157 Sl+  kitty           kitty
+ 106781       2 S    nvidia-drm/time [nvidia-drm/timeline-c3]
+ 106782  106778 Sl+  kitten          /usr/bin/kitten __atexit__
+ 106784  106778 Ss+  zsh             /usr/bin/zsh
+ 172887       2 I    kworker/8:1-eve [kworker/8:1-events]
+ 173250    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51150 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {c7a8b308-ac1d-41ed-a8e7-8f691589b9d2} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 40 tab
+ 176149  102981 Sl+  opencode        opencode
+ 182369    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51150 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {d2d8552b-fcaa-40e5-b64a-975067aaf467} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 49 tab
+ 220874       2 I    kworker/2:2-eve [kworker/2:2-events]
+ 253053       2 I    kworker/3:2-eve [kworker/3:2-events]
+ 288132       2 I    kworker/u40:6-b [kworker/u40:6-btrfs-endio-write]
+ 290886       2 I    kworker/4:1     [kworker/4:1]
+ 297563       2 I    kworker/3:0-eve [kworker/3:0-events]
+ 341140    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51206 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {4c02d484-8704-4ebe-81f1-083e04af00f6} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 86 tab
+ 367929       2 I    kworker/7:2-eve [kworker/7:2-events]
+ 397598       2 I    kworker/5:1     [kworker/5:1]
+ 398029   55719 Sl+  mattermost-desk /proc/self/exe --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --enable-crash-reporter=e36372db-e22c-42e9-ae80-24a2d08f57c7,no_channel --user-data-dir=/home/tracebacker/.config/Mattermost --standard-schemes=mattermost-desktop --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,11839969410681248894,12837663731581322650,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708996619331833
+ 400441    4208 Sl+  Isolated Web Co /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51206 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {e380c6cf-dfd7-4b1c-a501-965f79e64f6a} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 112 tab
+ 413696       2 S    nvidia-drm/time [nvidia-drm/timeline-1a0]
+ 415361    3031 Ssl  gnome-keyring-d /usr/bin/gnome-keyring-daemon --start --foreground --components=secrets
+ 415375    1449 Sl   xray            /opt/happ/bin/core/xray
+ 422653       2 I    kworker/u40:0-b [kworker/u40:0-btrfs-endio-meta]
+ 430915    3157 Sl+  kitty           kitty
+ 430917       2 S    nvidia-drm/time [nvidia-drm/timeline-1b1]
+ 430918  430915 Sl+  kitten          /usr/bin/kitten __atexit__
+ 430920  430915 Ss   zsh             /usr/bin/zsh
+ 431274    3157 Sl+  kitty           kitty
+ 431290       2 S    nvidia-drm/time [nvidia-drm/timeline-1bb]
+ 431291  431274 Sl+  kitten          /usr/bin/kitten __atexit__
+ 431293  431274 Ss+  zsh             /usr/bin/zsh
+ 431496       2 I    kworker/2:0-eve [kworker/2:0-events]
+ 431497  430920 Sl+  opencode        opencode
+ 431530       2 I    kworker/1:0     [kworker/1:0]
+ 433823       2 I    kworker/u40:5-k [kworker/u40:5-kvfree_rcu_reclaim]
+ 433825       2 I    kworker/u40:12- [kworker/u40:12-btrfs-endio]
+ 439263       2 I    kworker/8:2-eve [kworker/8:2-events]
+ 439862       2 I    kworker/6:1-eve [kworker/6:1-events]
+ 440893  105963 Sl+  opencode        opencode
+ 442036       2 I    kworker/9:2-eve [kworker/9:2-events]
+ 442671       2 I    kworker/u40:7-b [kworker/u40:7-btrfs-endio-meta]
+ 443187       1 Sl+  hyprlock        hyprlock
+ 443189       2 S    nvidia-drm/time [nvidia-drm/timeline-1c1]
+ 443750       2 I    kworker/7:1-cgr [kworker/7:1-cgroup_free]
+ 454789       2 I    kworker/u40:8-b [kworker/u40:8-btrfs-endio-meta]
+ 456249       2 I    kworker/0:0     [kworker/0:0]
+ 456516       2 I    kworker/9:0-eve [kworker/9:0-events]
+ 461698       2 I    kworker/u40:1-b [kworker/u40:1-btrfs-endio]
+ 467731       2 I    kworker/u40:3-b [kworker/u40:3-btrfs-endio-meta]
+ 467732       2 I    kworker/u40:4-b [kworker/u40:4-btrfs-endio-meta]
+ 467733       2 I    kworker/u40:9-b [kworker/u40:9-btrfs-endio-write]
+ 469043       2 I    kworker/u40:10- [kworker/u40:10-btrfs-endio-meta]
+ 473098    4208 Sl+  Web Content     /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51207 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {d1689140-266e-43ad-a63d-b75b9fb45cee} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 140 tab
+ 475716    4208 Sl+  Web Content     /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51208 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {eb95efab-9dcf-430f-9e31-74c5a9ade347} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 141 tab
+ 476185     614 S    systemd-userwor systemd-userwork: waiting...
+ 476254       2 I    kworker/8:0     [kworker/8:0]
+ 478840    4208 Sl+  Web Content     /usr/lib64/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51208 -prefMapHandle 1:298559 -jsInitHandle 2:162620 -parentBuildID 20260916071333 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {492a19bf-5e09-4d4e-91f5-80efa9476817} -parentPid 4110 -crashHelperPid 4131 -crashHelper 6 -crashReporter 7 -greomni /usr/lib64/firefox/omni.ja -appomni /usr/lib64/firefox/browser/omni.ja -appDir /usr/lib64/firefox/browser 142 tab
+ 479308     614 S    systemd-userwor systemd-userwork: waiting...
+ 480186     614 S    systemd-userwor systemd-userwork: waiting...
+ 481145  431497 Ss   python3.12      python3.12 /tmp/opencode/final_verify.py finish
+ 481150  481145 R    ps              ps -eo pid,ppid,stat,comm,args

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3.12",
+    "-c",
+    "import subprocess,pathlib,hashlib,json,difflib\nr=pathlib.Path('.')\nfor n in ('environment.txt','unittest.log','unittest-exit.txt'):\n p='evidence/baseline/'+n\n old=subprocess.check_output(['git','show','32a4244:'+p]); now=(r/p).read_bytes()\n print(json.dumps({'file':p,'reference_sha256':hashlib.sha256(old).hexdigest(),'actual_sha256':hashlib.sha256(now).hexdigest(),'same':old==now}))\n print(''.join(difflib.unified_diff(old.decode().splitlines(True),now.decode().splitlines(True),fromfile='32a4244:'+p,tofile='working:'+p)))\n"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/04-baseline-diagnostic.stdout.log",
+  "stderr": "evidence/final/logs/04-baseline-diagnostic.stderr.log"
+}

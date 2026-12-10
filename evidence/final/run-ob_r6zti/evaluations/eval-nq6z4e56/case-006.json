@@ -1,0 +1,14 @@
+{
+  "id": "plain-answer",
+  "request": "Explain a concept without a file.",
+  "mock": {
+    "state": "succeeded",
+    "assistantMessage": true,
+    "artifacts": []
+  },
+  "expected": {
+    "state": "succeeded",
+    "assistantMessage": true,
+    "artifacts": []
+  }
+}

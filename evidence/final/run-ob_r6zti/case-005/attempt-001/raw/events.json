@@ -1,0 +1,37 @@
+[
+  {
+    "sequence": 0,
+    "elapsedSeconds": 7.735998224234208e-06,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-005",
+      "taskId": "063ce364-e192-4c68-b833-00ac70cb4121",
+      "operationId": "98586da3-427f-43b1-a82c-c36af626af4e",
+      "type": "started"
+    }
+  },
+  {
+    "sequence": 1,
+    "elapsedSeconds": 0.0008525609991920646,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-005",
+      "taskId": "063ce364-e192-4c68-b833-00ac70cb4121",
+      "operationId": "98586da3-427f-43b1-a82c-c36af626af4e",
+      "type": "artifact",
+      "path": "first.txt"
+    }
+  },
+  {
+    "sequence": 2,
+    "elapsedSeconds": 0.00202682699818979,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-005",
+      "taskId": "063ce364-e192-4c68-b833-00ac70cb4121",
+      "operationId": "98586da3-427f-43b1-a82c-c36af626af4e",
+      "type": "finished",
+      "outcome": "partial"
+    }
+  }
+]

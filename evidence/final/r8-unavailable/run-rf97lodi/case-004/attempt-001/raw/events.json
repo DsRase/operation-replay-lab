@@ -1,0 +1,25 @@
+[
+  {
+    "sequence": 0,
+    "elapsedSeconds": 7.923001248855144e-06,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-004",
+      "taskId": "32a29471-06c1-4eda-805c-dd31a0c4f025",
+      "operationId": "4b0a4b69-698b-4672-a8f4-185c31f61a3a",
+      "type": "started"
+    }
+  },
+  {
+    "sequence": 1,
+    "elapsedSeconds": 0.0009023780003190041,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-004",
+      "taskId": "32a29471-06c1-4eda-805c-dd31a0c4f025",
+      "operationId": "4b0a4b69-698b-4672-a8f4-185c31f61a3a",
+      "type": "finished",
+      "outcome": "unavailable"
+    }
+  }
+]

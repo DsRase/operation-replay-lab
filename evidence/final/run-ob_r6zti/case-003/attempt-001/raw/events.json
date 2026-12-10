@@ -1,0 +1,37 @@
+[
+  {
+    "sequence": 0,
+    "elapsedSeconds": 8.84899782249704e-06,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-003",
+      "taskId": "d4a0eae7-4d13-47a7-b689-057aae91423f",
+      "operationId": "849b2da6-510a-4bb5-9a3b-be0e31b80be8",
+      "type": "started"
+    }
+  },
+  {
+    "sequence": 1,
+    "elapsedSeconds": 0.0009638129995437339,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-003",
+      "taskId": "d4a0eae7-4d13-47a7-b689-057aae91423f",
+      "operationId": "849b2da6-510a-4bb5-9a3b-be0e31b80be8",
+      "type": "artifact",
+      "path": "slides.pptx"
+    }
+  },
+  {
+    "sequence": 2,
+    "elapsedSeconds": 0.0021133659975021146,
+    "accepted": true,
+    "event": {
+      "chatId": "chat-003",
+      "taskId": "d4a0eae7-4d13-47a7-b689-057aae91423f",
+      "operationId": "849b2da6-510a-4bb5-9a3b-be0e31b80be8",
+      "type": "finished",
+      "outcome": "succeeded"
+    }
+  }
+]

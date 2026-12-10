@@ -1,0 +1,8 @@
+{
+  "status": "fail",
+  "zip_path": null,
+  "zip_root_privacy_structure": "not_evaluated",
+  "reason": "ValueError: Baseline отличается от сохранённого пользователем: evidence/baseline/environment.txt",
+  "trace": "evidence/final/logs/04-builder.stderr.log",
+  "code_changed": false
+}

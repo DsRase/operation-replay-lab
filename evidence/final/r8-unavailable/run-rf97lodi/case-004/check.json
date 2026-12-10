@@ -1,0 +1,19 @@
+[
+  {
+    "id": "stop-no-message",
+    "attempt": 1,
+    "rawPath": "case-004/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-004",
+    "taskId": "32a29471-06c1-4eda-805c-dd31a0c4f025",
+    "operationId": "4b0a4b69-698b-4672-a8f4-185c31f61a3a",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  }
+]

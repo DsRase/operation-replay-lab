@@ -1,0 +1,17 @@
+{
+  "request": "Stop the running task without an assistant message.",
+  "model": {
+    "seed": 0
+  },
+  "identity": {
+    "chatId": "chat-004",
+    "taskId": "32a29471-06c1-4eda-805c-dd31a0c4f025",
+    "operationId": "4b0a4b69-698b-4672-a8f4-185c31f61a3a"
+  },
+  "mock": {
+    "delaySeconds": 1,
+    "state": "succeeded",
+    "assistantMessage": false,
+    "artifacts": []
+  }
+}

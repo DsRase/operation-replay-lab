@@ -1,0 +1,20 @@
+{
+  "request": "Create result.csv with columns name,email and exactly two rows: Alice,a@example.test and Bob,b@example.test.",
+  "model": {
+    "seed": 0
+  },
+  "identity": {
+    "chatId": "chat-001",
+    "taskId": "007d10f6-faab-4c6e-b5be-c68d832743c0",
+    "operationId": "692a9ffb-b2e8-49c4-bb36-f344b7aff30c"
+  },
+  "mock": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "result.csv",
+        "fixture": "csv"
+      }
+    ]
+  }
+}

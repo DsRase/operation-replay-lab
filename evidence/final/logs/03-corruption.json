@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3.12",
+    "demo_corruption.py"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/03-corruption.stdout.log",
+  "stderr": "evidence/final/logs/03-corruption.stderr.log"
+}

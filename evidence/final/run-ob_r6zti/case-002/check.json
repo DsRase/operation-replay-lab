@@ -1,0 +1,17 @@
+[
+  {
+    "id": "docx-created",
+    "attempt": 1,
+    "rawPath": "case-002/attempt-001/raw",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated",
+    "chatId": "chat-002",
+    "taskId": "9a769082-ceef-41fb-aa51-1566f2db1c22",
+    "operationId": "7aaad4b6-c80f-44fe-a9ae-886cf79f3956",
+    "outcome": "succeeded",
+    "seed": 0,
+    "adapter": "local-mock"
+  }
+]

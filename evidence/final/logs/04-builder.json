@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3.12",
+    "tools/build_handoff.py",
+    "--verification",
+    "handoff/verification.json",
+    "--output-dir",
+    "/tmp/opencode/handoff-candidate-89gohrpx"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 1,
+  "stdout": "evidence/final/logs/04-builder.stdout.log",
+  "stderr": "evidence/final/logs/04-builder.stderr.log"
+}

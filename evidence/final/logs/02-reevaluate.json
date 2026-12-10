@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3.12",
+    "run_replay.py",
+    "--reevaluate",
+    "/home/tracebacker/Projects/com/vdro/operation-replay-lab/evidence/final/run-ob_r6zti"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/02-reevaluate.stdout.log",
+  "stderr": "evidence/final/logs/02-reevaluate.stderr.log"
+}

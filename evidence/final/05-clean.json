@@ -1,0 +1,6 @@
+{
+  "status": "not_evaluated",
+  "reason": "Blocked: documented builder rejected baseline environment.txt at build_handoff.py:182; no ZIP created. No alternate builder/layout used.",
+  "command": "00_START_HERE_RU.md sequence from clean ZIP under /tmp/opencode",
+  "executed": false
+}

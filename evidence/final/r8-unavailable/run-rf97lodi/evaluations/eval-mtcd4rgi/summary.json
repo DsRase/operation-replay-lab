@@ -1,0 +1,104 @@
+[
+  {
+    "id": "csv-created",
+    "attempt": 1,
+    "rawPath": "case-001/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-001",
+    "taskId": "007d10f6-faab-4c6e-b5be-c68d832743c0",
+    "operationId": "692a9ffb-b2e8-49c4-bb36-f344b7aff30c",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "docx-created",
+    "attempt": 1,
+    "rawPath": "case-002/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-002",
+    "taskId": "f3c125c9-6886-4591-8600-9984ae7ed5eb",
+    "operationId": "15fecf9c-fcd0-4291-a42e-dbd8c04d7af6",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "pptx-created",
+    "attempt": 1,
+    "rawPath": "case-003/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-003",
+    "taskId": "10c6394d-7585-4cd6-971b-dee3717d9d9b",
+    "operationId": "6ab1ca58-3a62-4183-a4f1-0312a29ded80",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "stop-no-message",
+    "attempt": 1,
+    "rawPath": "case-004/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-004",
+    "taskId": "32a29471-06c1-4eda-805c-dd31a0c4f025",
+    "operationId": "4b0a4b69-698b-4672-a8f4-185c31f61a3a",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "partial-two-files",
+    "attempt": 1,
+    "rawPath": "case-005/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-005",
+    "taskId": "38c88c60-2611-46ff-9a1b-5c79d2d1aa1d",
+    "operationId": "316c9519-3573-4773-8849-e5d3c691d19d",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  },
+  {
+    "id": "plain-answer",
+    "attempt": 1,
+    "rawPath": "case-006/attempt-001/raw",
+    "signal": "not_evaluated",
+    "problems": [
+      "authorized adapter unavailable"
+    ],
+    "chatId": "chat-006",
+    "taskId": "d98b5b3c-abe0-42d1-9e09-6f1bd9b03101",
+    "operationId": "edaae370-c358-4d85-a44c-0c6d9dbd7ac1",
+    "outcome": "unavailable",
+    "seed": 0,
+    "adapter": "r8-unavailable",
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated"
+  }
+]

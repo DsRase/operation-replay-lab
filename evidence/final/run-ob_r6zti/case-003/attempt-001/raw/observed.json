@@ -1,0 +1,21 @@
+{
+  "chatId": "chat-003",
+  "taskId": "d4a0eae7-4d13-47a7-b689-057aae91423f",
+  "operationId": "849b2da6-510a-4bb5-9a3b-be0e31b80be8",
+  "state": "succeeded",
+  "attempts": [],
+  "artifacts": [
+    {
+      "path": "slides.pptx",
+      "bytes": 630,
+      "sha256": "a248b3eebef67e5b2bfed24fdd836774cc1faef6b17a63b1f0aab9863c71229d"
+    }
+  ],
+  "errors": [],
+  "mechanicalVerification": {
+    "status": "not_evaluated",
+    "checks": []
+  },
+  "semanticStatus": "not_evaluated",
+  "assistantMessage": false
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "pptx-created",
+    "attempt": 1,
+    "rawPath": "case-003/attempt-001/raw",
+    "signal": "pass",
+    "problems": [],
+    "semanticEvaluation": "not_evaluated",
+    "officeRender": "not_evaluated",
+    "chatId": "chat-003",
+    "taskId": "d4a0eae7-4d13-47a7-b689-057aae91423f",
+    "operationId": "849b2da6-510a-4bb5-9a3b-be0e31b80be8",
+    "outcome": "succeeded",
+    "seed": 0,
+    "adapter": "local-mock"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "signal": "fail",
+  "problems": [
+    "result.csv: expected CSV rows [['product', 'price'], ['apple', '100']], got [['product', 'price'], ['apple', '200']]"
+  ],
+  "semanticEvaluation": "not_evaluated",
+  "officeRender": "not_evaluated"
+}

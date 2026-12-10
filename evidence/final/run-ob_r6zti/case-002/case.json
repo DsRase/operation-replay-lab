@@ -1,0 +1,31 @@
+{
+  "id": "docx-created",
+  "request": "Create report.docx with the sections Introduction and Results.",
+  "mock": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "report.docx",
+        "fixture": "docx"
+      }
+    ]
+  },
+  "expected": {
+    "state": "succeeded",
+    "artifacts": [
+      {
+        "path": "report.docx",
+        "zipMembers": [
+          "[Content_Types].xml",
+          "word/document.xml"
+        ],
+        "xmlContains": {
+          "word/document.xml": [
+            "Introduction",
+            "Results"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+test_inputs_require_core_payload_and_keep_all_recursive_bytes (test_build_handoff.HandoffInputTests.test_inputs_require_core_payload_and_keep_all_recursive_bytes) ... ok
+test_tree_keeps_root_siblings_nested_files_and_ignores_cache (test_build_handoff.HandoffInputTests.test_tree_keeps_root_siblings_nested_files_and_ignores_cache) ... ok
+test_tree_rejects_unexpected_file_in_nonlast_directory (test_build_handoff.HandoffInputTests.test_tree_rejects_unexpected_file_in_nonlast_directory) ... ok
+test_adapter_exception_and_no_file_not_hidden_by_good_answer (test_replay_lifecycle.HarnessTests.test_adapter_exception_and_no_file_not_hidden_by_good_answer) ... ok
+test_cancellation_cleanup_precedes_evidence_and_no_late_write (test_replay_lifecycle.HarnessTests.test_cancellation_cleanup_precedes_evidence_and_no_late_write) ... ok
+test_chats_overlap_stop_is_scoped_foreign_event_is_retained_and_rejected (test_replay_lifecycle.HarnessTests.test_chats_overlap_stop_is_scoped_foreign_event_is_retained_and_rejected) ... ok
+test_explicit_user_stop_requires_all_ids_and_leaves_other_chat_running (test_replay_lifecycle.HarnessTests.test_explicit_user_stop_requires_all_ids_and_leaves_other_chat_running) ... ok
+test_failed_tool_result_still_retries_with_a_new_seed (test_replay_lifecycle.HarnessTests.test_failed_tool_result_still_retries_with_a_new_seed) ... ok
+test_hidden_content_checks_do_not_use_mock_as_expected (test_replay_lifecycle.HarnessTests.test_hidden_content_checks_do_not_use_mock_as_expected) ... ok
+test_json_producer_v1_accepted_foreign_or_invalid_result_rejected (test_replay_lifecycle.HarnessTests.test_json_producer_v1_accepted_foreign_or_invalid_result_rejected) ... ok
+test_maria_malformed_attempt_is_retained_when_verifier_rejects_it (test_replay_lifecycle.HarnessTests.test_maria_malformed_attempt_is_retained_when_verifier_rejects_it) ... ok
+test_maria_recovered_write_retains_history_without_retry (test_replay_lifecycle.HarnessTests.test_maria_recovered_write_retains_history_without_retry) ... ok
+test_maria_verifier_failure_preserves_full_payload_before_verification (test_replay_lifecycle.HarnessTests.test_maria_verifier_failure_preserves_full_payload_before_verification) ... ok
+test_office_corrupted_missing_empty_and_required_blocks (test_replay_lifecycle.HarnessTests.test_office_corrupted_missing_empty_and_required_blocks) ... ok
+test_optional_maria_bridge_does_not_replace_exact_csv_expectation (test_replay_lifecycle.HarnessTests.test_optional_maria_bridge_does_not_replace_exact_csv_expectation) ... ok
+test_reevaluation_preserves_raw_bundle_and_detects_tampering (test_replay_lifecycle.HarnessTests.test_reevaluation_preserves_raw_bundle_and_detects_tampering) ... ok
+test_retry_explicit_seed_preserves_failed_attempt (test_replay_lifecycle.HarnessTests.test_retry_explicit_seed_preserves_failed_attempt) ... FAIL
+test_terminal_results_with_historical_errors_are_not_retried (test_replay_lifecycle.HarnessTests.test_terminal_results_with_historical_errors_are_not_retried) ... ok
+test_timeout_stop_and_tool_error_are_distinct (test_replay_lifecycle.HarnessTests.test_timeout_stop_and_tool_error_are_distinct) ... ok
+test_unavailable_plain_answer_and_escaped_report (test_replay_lifecycle.HarnessTests.test_unavailable_plain_answer_and_escaped_report) ... ok
+
+======================================================================
+FAIL: test_retry_explicit_seed_preserves_failed_attempt (test_replay_lifecycle.HarnessTests.test_retry_explicit_seed_preserves_failed_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tracebacker/Projects/com/vdro/operation-replay-lab/tests/test_replay_lifecycle.py", line 130, in test_retry_explicit_seed_preserves_failed_attempt
+    self.assertEqual([r["signal"] for r in results], ["fail", "pass"])
+AssertionError: Lists differ: ['fail', 'fail'] != ['fail', 'pass']
+
+First differing element 1:
+'fail'
+'pass'
+
+- ['fail', 'fail']
+?           ^ ^^
+
++ ['fail', 'pass']
+?           ^ ^^
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.225s
+
+FAILED (failures=1)

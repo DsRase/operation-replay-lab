@@ -1,0 +1,3 @@
+correct pass
+corrupted fail result.csv: expected CSV rows [['product', 'price'], ['apple', '100']], got [['product', 'price'], ['apple', '200']]
+Evidence: /home/tracebacker/Projects/com/vdro/operation-replay-lab/evidence/corruption/run-nw66ynbb

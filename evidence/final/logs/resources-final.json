@@ -1,0 +1,11 @@
+{
+  "command": [
+    "ps",
+    "-eo",
+    "pid,ppid,stat,comm,args"
+  ],
+  "cwd": "/home/tracebacker/Projects/com/vdro/operation-replay-lab",
+  "exit_code": 0,
+  "stdout": "evidence/final/logs/resources-final.stdout.log",
+  "stderr": "evidence/final/logs/resources-final.stderr.log"
+}

@@ -1,4 +1,0 @@
-efe22e0e669b51c31ab2f666bc98a4cbbbc99fe7 32a424406f94dfab6e3bc7ad4ff0a4d918564f2d Add: добавил базовый раннер который просто гоняет существующие кейсы + сами кейсы усовершенствовал
-32a424406f94dfab6e3bc7ad4ff0a4d918564f2d 89bc947eb4a1621e7c5e184c840d41d66c2ca81f Сохранил evidence и первый прогон
-89bc947eb4a1621e7c5e184c840d41d66c2ca81f 62426265c229ea62497fbee76c2c3b664cb8a3f7 Rename README_RU.md to README.md
-62426265c229ea62497fbee76c2c3b664cb8a3f7  init commit

@@ -11,8 +11,10 @@ CSV и Office package/XML, timeout/Stop/retry по identity, сохранени�
 Office render и clean unpack — `not_evaluated`. Источники и оговорки —
 `05_RESULTS_RU.md`; текущие изменения не перепроверялись.
 
-История Git восстановлена в `COMMITS.txt` из фактического `git log`.
-Рабочие изменения не включены в HEAD. При сборке builder создаёт
+При сборке builder генерирует `COMMITS.txt` внутри сдачи (в корне ZIP)
+из фактического `git log` и текущего статуса рабочего дерева; корневой
+`COMMITS.txt` репозитория не используется как вход сборки.
+Рабочие изменения не включены в HEAD. Builder также создаёт
 `patches/source-from-start.patch`, `patches/untracked-files.json` и записывает
 HEAD/dirty status в `handoff.json`; это отделяет историю коммитов от snapshot.
 Прежний ZIP остаётся старым до отдельной пересборки.
